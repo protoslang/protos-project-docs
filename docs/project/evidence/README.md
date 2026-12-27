@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [WEB024 — Rendered pages shared between the website Workers (2026-12-27)](WEB024/WEB024_SHARED_PAGES_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md) — [website `403bddc`](https://github.com/protoslang/protos-website/commit/403bddc9f180c327536a78a0493ffc1b41400bae) on Protos 0.5.22; [image published and verified](https://github.com/protoslang/protos-website/actions/runs/52140073620). The second visit to the largest page measured went from 1.72 to 0.004 s on a development machine. Closes [WEB024 protos-website#18](https://github.com/protoslang/protos-website/issues/18).
+
 - [D324 — Cost of copying ranges octet by octet (2026-12-27)](D324/D324_RANGE_MEASUREMENTS_2026_12_27.md) — Native measurements for [D324 #1852](https://github.com/protoslang/protos/issues/1852), before any implementation.
 
 - [PERF099 — Less time to parse large Markdown documents (2026-12-27)](PERF099/PERF099_MARKDOWN_PARSE_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md) — [PR #1853](https://github.com/protoslang/protos/pull/1853), [main `bc674fed`](https://github.com/protoslang/protos/commit/bc674fedb1c51ec39d0f04729a8dc064bb412ee5), 0.5.24-SNAPSHOT; [FULL CI 34/34](https://github.com/protoslang/protos/actions/runs/52122945786) and [acceptance](https://github.com/protoslang/protos/actions/runs/52124662008) success. On Native, the first parse of a 264 KB document went from 1,413 to 849 ms, with the same trees. Closes [PERF099 #1849](https://github.com/protoslang/protos/issues/1849).
