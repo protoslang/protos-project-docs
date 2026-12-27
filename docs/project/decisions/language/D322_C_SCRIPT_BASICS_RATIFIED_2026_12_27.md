@@ -1,6 +1,6 @@
 # D322-C — Standard Library operations for scripts
 
-Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation are pending in [I233 #1817](https://github.com/protoslang/protos/issues/1817).
+Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation were published by [I233 #1817](https://github.com/protoslang/protos/issues/1817) in [main `72a387ef`](https://github.com/protoslang/protos/commit/72a387ef8e1bb8cb9cd263d6cd973750ea733f1d); see the [evidence](../../evidence/I233/I233_D322_C_PUBLICATION_AND_VALIDATION_2026_12_27.md).
 
 - Owning decision: [D322 #1814](https://github.com/protoslang/protos/issues/1814).
 - Comparison and evidence: [decision packet](../../work/D322/D322_SCRIPT_BASICS_PACKET.md), candidate C.

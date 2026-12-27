@@ -1,6 +1,6 @@
 # Language decision records
 
-- [D322-C — ratified Standard Library operations for scripts (2026-12-27)](D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D322/D322_SCRIPT_BASICS_PACKET.md); [D322 #1814](https://github.com/protoslang/protos/issues/1814), [I233 #1817](https://github.com/protoslang/protos/issues/1817). Ratified; implementation pending.
+- [D322-C — ratified Standard Library operations for scripts (2026-12-27)](D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D322/D322_SCRIPT_BASICS_PACKET.md); [D322 #1814](https://github.com/protoslang/protos/issues/1814), [I233 #1817](https://github.com/protoslang/protos/issues/1817). Ratified; implemented by I233 in [main `72a387ef`](https://github.com/protoslang/protos/commit/72a387ef8e1bb8cb9cd263d6cd973750ea733f1d).
 
 - [D321-B1 — ratified file permissions, exclusive move and private temporary entries (2026-12-27)](D321_B1_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_RATIFIED_2026_12_27.md) — [decision packet](../../work/D321/D321_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_PACKET.md); [D321 #1813](https://github.com/protoslang/protos/issues/1813), [I232 #1815](https://github.com/protoslang/protos/issues/1815). Ratified; normative text and implementation pending.
 
