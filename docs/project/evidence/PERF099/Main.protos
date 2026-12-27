@@ -1,0 +1,40 @@
+// Main.protos <document> <rounds> : one "round <n> <ns>" line per parse.
+Markdown: import("@LIB@")
+JSON: import("std:json/json")
+Files: import("std:io/files")
+@CLOCK@
+decimal: (value) => { JSON.encode(JSON.number(value, 0)) }
+number: (text) => {
+    value: 0
+    for(octet in Encoding.UTF8.encode(text)) { value = (value * 10) + (octet - 48) }
+    value
+}
+nodes: (root) => {
+    count: 0
+    stack: { node: root; next: null }
+    while(stack !== null) {
+        node: stack.node
+        stack = stack.next
+        count = count + 1
+        if(node.hasSlot("children")) { for(child in node.children) { stack = { node: child; next: stack } } }
+    }
+    count
+}
+run: () => {
+    located: hostPaths.locate(process.args()[0], followLink: true).value()
+    source: Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+    rounds: number(process.args()[1])
+    round: 1
+    tree: null
+    while(round <= rounds) {
+        @RESET@
+        before: timing.monotonicNanoseconds()
+        tree = Markdown.parse(source, profile: "commonmark-0.31.2-gfm-extensions", positions: false)
+        elapsed: timing.monotonicNanoseconds() - before
+        print("round " + decimal(round) + " " + decimal(elapsed))
+        @REPORT@
+        round = round + 1
+    }
+    print("nodes " + decimal(nodes(tree)))
+}
+run()

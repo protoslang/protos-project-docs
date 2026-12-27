@@ -1,0 +1,30 @@
+Old: import("./base/markdown/Library.protos")
+New: import("./c4/markdown/Library.protos")
+Text: import("std:text")
+repeat: (text, doublings) => { r: text; n: doublings; while(n > 0) { r = r + r; n = n - 1 }; r }
+ticks: (width) => { r: ""; w: 1; while(w <= width) { k: 0; while(k < w) { r = r + "`"; k = k + 1 }; r = r + " a "; w = w + 1 }; r }
+ms: (library, text) => {
+    best: null
+    round: 0
+    while(round < 3) {
+        t: timing.monotonicNanoseconds()
+        library.parse(text, profile: "commonmark-0.31.2-gfm-extensions")
+        e: timing.monotonicNanoseconds() - t
+        if((best === null) || (e < best)) { best = e }
+        round = round + 1
+    }
+    Text.decimal(best.div(1000000))
+}
+families: [
+    ["tabs in one line", (n) => { "a\n\n" + repeat("\t", n) + "a" }], ["tab after text", (n) => { repeat("- \ta\t", n - 2) }],
+    ["quoted tabs", (n) => { repeat(">\t>\t- a\n", n - 3) }], ["escaped pipes with tabs", (n) => { "|" + repeat("\ta\\|", n - 2) + "|\n|-|\n" }],
+    ["one unclosed tick each", (n) => { repeat("`` a ` b ", n - 3) + "```" }], ["ticks of many widths", (n) => { ticks(n * 8) }],
+    ["CR lines", (n) => { repeat("a\tb\r", n - 2) }], ["CRLF lines", (n) => { repeat("- a\r\n\tb\r\n", n - 3) }],
+    ["trailing blanks", (n) => { repeat("a      \t ", n - 3) }], ["w and h", (n) => { repeat("wwhttp h ", n - 3) }],
+    ["brackets", (n) => { repeat("[a", n - 1) }], ["definitions with tabs", (n) => { repeat("[a]:\t/u\n", n - 3) + "x" }]
+]
+for(family in families) {
+    line: family[0]
+    for(n in [13, 14, 15]) { text: family[1](n); line = line + " | " + Text.decimal(text.size()) + ": " + ms(Old, text) + " -> " + ms(New, text) }
+    print(line)
+}

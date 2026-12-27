@@ -1,0 +1,69 @@
+// Same.protos <list of documents>... : both libraries answer the same tree.
+Old: import("./base/markdown/Library.protos")
+New: import("./@NEW@/markdown/Library.protos")
+Files: import("std:io/files")
+Text: import("std:text")
+slots: ["kind", "value", "level", "ordered", "start", "tight", "task", "info", "destination", "title", "alignments"]
+nodes: 0
+different: (what) => { print("DIFFERENT " + what); Error().signal() }
+sameValue: (a, b, what) => {
+    if((a === null) || (b === null)) { if(a !== b) { different(what) }; ^null }
+    if(a != b) { different(what + " " ) }
+}
+same: (one, two, name) => {
+    stack: { a: one; b: two; next: null }
+    while(stack !== null) {
+        a: stack.a
+        b: stack.b
+        stack = stack.next
+        nodes = nodes + 1
+        for(slot in slots) {
+            if(a.hasSlot(slot) != b.hasSlot(slot)) { different(name + " slot " + slot) }
+            if(a.hasSlot(slot)) {
+                x: a.slotValue(slot)
+                y: b.slotValue(slot)
+                if(slot == "alignments") {
+                    if(x.size() != y.size()) { different(name + " alignments") }
+                    k: 0
+                    while(k < x.size()) { sameValue(x[k], y[k], name + " alignment"); k = k + 1 }
+                } else { sameValue(x, y, name + " " + slot) }
+            }
+        }
+        if(a.hasSlot("span") != b.hasSlot("span")) { different(name + " span") }
+        if(a.hasSlot("span")) {
+            if((a.span === null) || (b.span === null)) { if(a.span !== b.span) { different(name + " null span") } } else {
+                if((a.span.start != b.span.start) || (a.span.end != b.span.end)) { different(name + " span of " + a.kind) }
+            }
+        }
+        if(a.hasSlot("children") != b.hasSlot("children")) { different(name + " children") }
+        if(a.hasSlot("children")) {
+            if(a.children.size() != b.children.size()) { different(name + " child count of " + a.kind) }
+            k: 0
+            while(k < a.children.size()) { stack = { a: a.children[k]; b: b.children[k]; next: stack }; k = k + 1 }
+        }
+    }
+}
+attempt: (library, text, profile, positions) => {
+    Error.handle(() => { library.parse(text, profile: profile, positions: positions) }, (error) => { null })
+}
+check: (text, name) => {
+    for(profile in ["commonmark-0.31.2", "commonmark-0.31.2-gfm-extensions"]) {
+        for(positions in [true, false]) {
+            one: attempt(Old, text, profile, positions)
+            two: attempt(New, text, profile, positions)
+            if((one === null) || (two === null)) {
+                if(one !== two) { different(name + " error") }
+                errors = errors + 1
+            } else { same(one, two, name) }
+        }
+    }
+    documents = documents + 1
+}
+errors: 0
+documents: 0
+located: hostPaths.locate(process.args()[0], followLink: true).value()
+for(name in Text.lines(Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value())) {
+    file: hostPaths.locate(name, followLink: true).value()
+    check(Files.readAllText(file.filesystem, file.path, Encoding.UTF8).value(), name)
+}
+print("same: " + Text.decimal(documents) + " documents, " + Text.decimal(nodes) + " nodes, " + Text.decimal(errors) + " equal errors")
