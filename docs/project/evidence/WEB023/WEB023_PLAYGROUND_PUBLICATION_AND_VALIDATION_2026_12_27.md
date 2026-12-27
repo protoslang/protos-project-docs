@@ -54,7 +54,7 @@ Requests to the public website on 2026-12-27, after deployment:
 | Request | Result |
 |---|---|
 | Example program of the page | `Rex` and `true` |
-| Program that prints its environment | Protos 0.5.22 and four harmless variables |
+| Program that prints its environment | Four variables: `PATH`, `PROTOS_HOME`, `PWD` and the Protos version, 0.5.22 |
 | Infinite loop | Stopped, outcome `time-limit`, 5.06 s |
 | Next program after the loop | Finished |
 | `network`, `execution` and `filesystem` | Not available |
