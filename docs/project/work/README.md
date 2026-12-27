@@ -1,5 +1,7 @@
 # Work-item records
 
+- [D322 — Standard Library operations for scripts (2026-12-27)](D322/D322_SCRIPT_BASICS_PACKET.md) — decision packet for [D322 #1814](https://github.com/protoslang/protos/issues/1814); proposal awaiting owner approval, nothing selected.
+
 - [DOC033 — Learning materials coverage since DOC031 (2026-12-26)](DOC033/DOC033_LEARNING_MATERIALS_COVERAGE.md) — [PR #1793](https://github.com/protoslang/protos/pull/1793), [main `ecf05ef6`](https://github.com/protoslang/protos/commit/ecf05ef67a532a18976da45be4062639f0143d63), 0.5.2-SNAPSHOT; [FULL CI](https://github.com/protoslang/protos/actions/runs/51975882182) and [acceptance](https://github.com/protoslang/protos/actions/runs/51977690887) success. Coverage table for every user-visible change after DOC031, with two new lessons and four new examples. Closes [DOC033 #1792](https://github.com/protoslang/protos/issues/1792).
 
 - [AUD028 — protos-devcontainer launcher reconciliation with D307-C (2026-12-25)](AUD028/AUD028_PROTOS_DEVCONTAINER_LAUNCHER_RECONCILIATION_2026_12_25.md) — partial, `protos-devcontainer` only: the pinned Protos 0.4.317 predates the defaults, so explicit grants stay and the examples README now says so. Agent-run Native checks PASS; container build not run. Other repositories remain open in [AUD028 #1751](https://github.com/protoslang/protos/issues/1751).
