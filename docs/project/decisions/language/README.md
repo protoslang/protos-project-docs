@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D321-B1 — ratified file permissions, exclusive move and private temporary entries (2026-12-27)](D321_B1_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_RATIFIED_2026_12_27.md) — [decision packet](../../work/D321/D321_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_PACKET.md); [D321 #1813](https://github.com/protoslang/protos/issues/1813), [I232 #1815](https://github.com/protoslang/protos/issues/1815). Ratified; normative text and implementation pending.
+
 - [D314-B — ratified cooperative cleanup on a host termination request (2026-12-24)](D314_B_COOPERATIVE_TERMINATION_REQUEST_RATIFIED_2026_12_24.md) — [decision packet](../../work/D314/D314_COOPERATIVE_TERMINATION_REQUEST_PACKET.md); [D314 #1675](https://github.com/protoslang/protos/issues/1675), [I226 #1702](https://github.com/protoslang/protos/issues/1702). Ratified; published by I226 in [main `04ef0198`](https://github.com/protoslang/protos/commit/04ef0198221769d330a93c76a25230141e2ca89e).
 
 - [D318-E — ratified Standard Library text operations (2026-12-24)](D318_E_STANDARD_TEXT_OPERATIONS_RATIFIED_2026_12_24.md) — [decision packet](../../work/D318/D318_STANDARD_TEXT_OPERATIONS_PACKET.md); [D318 #1679](https://github.com/protoslang/protos/issues/1679), [I227 #1703](https://github.com/protoslang/protos/issues/1703). Ratified; implemented by I227 in [main `a2e05755`](https://github.com/protoslang/protos/commit/a2e0575589a1e40a713bcb8f71a5708f608f4220).
