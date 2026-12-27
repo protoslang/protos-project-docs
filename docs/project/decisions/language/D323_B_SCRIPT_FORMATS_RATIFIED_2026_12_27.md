@@ -1,6 +1,6 @@
 # D323-B — JSON formats, Base64 and URL parameters
 
-Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation are pending in [I234 #1836](https://github.com/protoslang/protos/issues/1836).
+Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation were published by [I234 #1836](https://github.com/protoslang/protos/issues/1836) in [main `d5bb54a5`](https://github.com/protoslang/protos/commit/d5bb54a58a3e83dd8b98181926a790760dcb68c5); see the [evidence](../../evidence/I234/I234_D323_B_PUBLICATION_AND_VALIDATION_2026_12_27.md).
 
 - Owning decision: [D323 #1833](https://github.com/protoslang/protos/issues/1833).
 - Comparison and evidence: [decision packet](../../work/D323/D323_SCRIPT_FORMATS_PACKET.md), candidate B.

@@ -1,6 +1,6 @@
 # Language decision records
 
-- [D323-B — ratified JSON formats, Base64 and URL parameters (2026-12-27)](D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D323/D323_SCRIPT_FORMATS_PACKET.md); [D323 #1833](https://github.com/protoslang/protos/issues/1833), [I234 #1836](https://github.com/protoslang/protos/issues/1836). Ratified; the implementation is pending in I234. File times are deferred.
+- [D323-B — ratified JSON formats, Base64 and URL parameters (2026-12-27)](D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D323/D323_SCRIPT_FORMATS_PACKET.md); [D323 #1833](https://github.com/protoslang/protos/issues/1833), [I234 #1836](https://github.com/protoslang/protos/issues/1836). Ratified; implemented by I234 in [main `d5bb54a5`](https://github.com/protoslang/protos/commit/d5bb54a58a3e83dd8b98181926a790760dcb68c5). File times are deferred.
 
 - [D322-C — ratified Standard Library operations for scripts (2026-12-27)](D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D322/D322_SCRIPT_BASICS_PACKET.md); [D322 #1814](https://github.com/protoslang/protos/issues/1814), [I233 #1817](https://github.com/protoslang/protos/issues/1817). Ratified; implemented by I233 in [main `72a387ef`](https://github.com/protoslang/protos/commit/72a387ef8e1bb8cb9cd263d6cd973750ea733f1d).
 
