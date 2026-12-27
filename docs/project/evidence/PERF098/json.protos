@@ -1,0 +1,9 @@
+JSON: import("std:json/json")
+item: "{\"name\": \"some ordinary text\", \"value\": 12345, \"flags\": [true, false, null]}"
+doubling: 0
+while(doubling < 17) { item = item.concat(",\n", item); doubling = doubling + 1 }
+source: "[".concat(item, "]")
+start: timing.monotonicNanoseconds()
+JSON.parse(source)
+elapsed: timing.monotonicNanoseconds() - start
+print("ELAPSED ".concat(JSON.encode(JSON.number(elapsed, 0)), " SCALARS ", JSON.encode(JSON.number(source.size(), 0))))
