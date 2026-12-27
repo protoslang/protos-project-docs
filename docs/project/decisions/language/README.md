@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D322-C — ratified Standard Library operations for scripts (2026-12-27)](D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D322/D322_SCRIPT_BASICS_PACKET.md); [D322 #1814](https://github.com/protoslang/protos/issues/1814), [I233 #1817](https://github.com/protoslang/protos/issues/1817). Ratified; implementation pending.
+
 - [D321-B1 — ratified file permissions, exclusive move and private temporary entries (2026-12-27)](D321_B1_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_RATIFIED_2026_12_27.md) — [decision packet](../../work/D321/D321_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_PACKET.md); [D321 #1813](https://github.com/protoslang/protos/issues/1813), [I232 #1815](https://github.com/protoslang/protos/issues/1815). Ratified; normative text and implementation pending.
 
 - [D314-B — ratified cooperative cleanup on a host termination request (2026-12-24)](D314_B_COOPERATIVE_TERMINATION_REQUEST_RATIFIED_2026_12_24.md) — [decision packet](../../work/D314/D314_COOPERATIVE_TERMINATION_REQUEST_PACKET.md); [D314 #1675](https://github.com/protoslang/protos/issues/1675), [I226 #1702](https://github.com/protoslang/protos/issues/1702). Ratified; published by I226 in [main `04ef0198`](https://github.com/protoslang/protos/commit/04ef0198221769d330a93c76a25230141e2ca89e).

@@ -1,6 +1,6 @@
 # D322 — Standard Library operations for scripts: decision packet
 
-Durable non-normative decision packet for [D322 #1814](https://github.com/protoslang/protos/issues/1814), prepared 2026-12-27 under GITHUB010/GITHUB021. **Proposal awaiting owner approval. Nothing here is selected.**
+Durable non-normative decision packet for [D322 #1814](https://github.com/protoslang/protos/issues/1814), prepared 2026-12-27 under GITHUB010/GITHUB021. **The owner approved candidate C on 2026-12-27**; see the [ratification record](../../decisions/language/D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md) for the exact contract.
 
 Source revision: [`c11b96c87`](https://github.com/protoslang/protos/commit/c11b96c871e1853044f4d70c99f474387f17ef97). Statements about Protos come from reading source and specification.
 
@@ -53,7 +53,7 @@ Development branches were read on 2026-12-27. All of them capture output with on
 
 - **A.** No change. Each program keeps its own helpers.
 - **B.** One module for scripts, such as `std:script`, with everything and with text and UTF-8 by default.
-- **C.** Small additions where each subject already lives, one small module for files named by text, and one new `hostPaths` operation. **Recommended.**
+- **C.** Small additions where each subject already lives, one small module for files named by text, and one new `hostPaths` operation. **Selected.**
 - **D.** C without the file module and without the `hostPaths` operation.
 - **E.** Messages on `Integer`, `String` and the execution capability.
 
