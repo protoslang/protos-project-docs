@@ -1,6 +1,6 @@
 # D321-B1 — File permissions, exclusive move and private temporary entries
 
-Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation are pending in [I232 #1815](https://github.com/protoslang/protos/issues/1815).
+Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation were published by [I232 #1815](https://github.com/protoslang/protos/issues/1815) in [main `871a754a`](https://github.com/protoslang/protos/commit/871a754a57844839659c14fca7c5df1e9e647b5c); see the [evidence](../../evidence/I232/I232_D321_B1_PUBLICATION_AND_VALIDATION_2026_12_27.md).
 
 - Owning decision: [D321 #1813](https://github.com/protoslang/protos/issues/1813).
 - Comparison and evidence: [decision packet](../../work/D321/D321_FILE_PERMISSIONS_AND_EXCLUSIVE_MOVE_PACKET.md), candidate B1.
