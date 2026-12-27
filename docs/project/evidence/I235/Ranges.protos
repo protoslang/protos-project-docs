@@ -1,0 +1,57 @@
+// Ranges.protos <case> <size>: one process per case, six rounds each.
+// The loops are the ones that the libraries had before Bytes.addRange. Every
+// case goes through one helper Closure, as in the libraries.
+Text: import("std:text")
+// The module std:text as it was before the change, so both cases cross a module.
+OldText: import("./OldText.protos")
+
+octetsLoop: (output, source, first, last) => {
+    index: first
+    while(index < last) {
+        output.add(source[index])
+        index = index + 1
+    }
+    output
+}
+octetsRange: (output, source, first, last) => {
+    output.addRange(source, first, last)
+}
+
+run: () => {
+    name: process.args()[0]
+    size: Text.integer(process.args()[1])
+    text: "abcdefghijklmnopqrstuvwxyz \u{E9}\u{1F600}\n"
+    while(text.size() < 131072) {
+        text = text + text
+    }
+    source: Encoding.UTF8.encode(text)
+    limit: source.size()
+    if((name == "text-loop") || (name == "text-range")) { limit = text.size() }
+    if(size == 0) { size = limit }
+    round: 1
+    while(round <= 6) {
+        total: 0
+        output: Encoding.UTF8.encode("")
+        before: timing.monotonicNanoseconds()
+        first: 0
+        if(name == "octets-loop") {
+            while(first + size <= limit) { octetsLoop(output, source, first, first + size); first = first + size }
+            total = output.size()
+        }
+        if(name == "octets-range") {
+            while(first + size <= limit) { octetsRange(output, source, first, first + size); first = first + size }
+            total = output.size()
+        }
+        if(name == "text-loop") {
+            while(first + size <= limit) { total = total + OldText.slice(text, first, first + size).size(); first = first + size }
+        }
+        if(name == "text-range") {
+            while(first + size <= limit) { total = total + Text.slice(text, first, first + size).size(); first = first + size }
+        }
+        elapsed: timing.monotonicNanoseconds() - before
+        print(name + " " + Text.decimal(size) + " round " + Text.decimal(round) + " " +
+            Text.decimal(elapsed.div(1000)) + " us total " + Text.decimal(total))
+        round = round + 1
+    }
+}
+run()

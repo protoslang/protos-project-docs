@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [I235 — `Bytes.addRange` and text ranges in one operation (2026-12-27)](I235/I235_D324_F_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md) — [PR #1862](https://github.com/protoslang/protos/pull/1862), [main `cca7de7b`](https://github.com/protoslang/protos/commit/cca7de7b463c6e7783c8e7ea29ba7838c174e8ed), 0.5.27-SNAPSHOT; [FULL CI 34/34](https://github.com/protoslang/protos/actions/runs/52144297501) and [acceptance](https://github.com/protoslang/protos/actions/runs/52146841044) success. Implements [D324-F](../decisions/language/D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md). Long copies are much faster; the owner accepted a loss for very short pieces. Closes [I235 #1857](https://github.com/protoslang/protos/issues/1857).
+
 - [WEB024 — Rendered pages shared between the website Workers (2026-12-27)](WEB024/WEB024_SHARED_PAGES_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md) — [website `403bddc`](https://github.com/protoslang/protos-website/commit/403bddc9f180c327536a78a0493ffc1b41400bae) on Protos 0.5.22; [image published and verified](https://github.com/protoslang/protos-website/actions/runs/52140073620). The second visit to the largest page measured went from 1.72 to 0.004 s on a development machine. Closes [WEB024 protos-website#18](https://github.com/protoslang/protos-website/issues/18).
 
 - [D324 — Cost of copying ranges octet by octet (2026-12-27)](D324/D324_RANGE_MEASUREMENTS_2026_12_27.md) — Native measurements for [D324 #1852](https://github.com/protoslang/protos/issues/1852), before any implementation.

@@ -1,6 +1,6 @@
 # D324-F — Append a range of Bytes, and extract text ranges in the runtime
 
-Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. The normative text and the implementation are pending in [I235 #1857](https://github.com/protoslang/protos/issues/1857).
+Owner-selected and ratified design, 2026-12-27. Durable non-normative decision record. [I235 #1857](https://github.com/protoslang/protos/issues/1857) added the normative text and the implementation on the same day ([evidence](../../evidence/I235/I235_D324_F_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md)).
 
 - Owning decision: [D324 #1852](https://github.com/protoslang/protos/issues/1852).
 - Comparison: [decision packet](../../work/D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md), candidate F.
