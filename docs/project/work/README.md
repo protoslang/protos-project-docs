@@ -1,5 +1,7 @@
 # Work-item records
 
+- [D323 — JSON formats, Base64, URL parameters and file times (2026-12-27)](D323/D323_SCRIPT_FORMATS_PACKET.md) — decision packet for [D323 #1833](https://github.com/protoslang/protos/issues/1833); candidate B [ratified](../decisions/language/D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md).
+
 - [D322 — Standard Library operations for scripts (2026-12-27)](D322/D322_SCRIPT_BASICS_PACKET.md) — decision packet for [D322 #1814](https://github.com/protoslang/protos/issues/1814); candidate C [ratified](../decisions/language/D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md).
 
 - [DOC033 — Learning materials coverage since DOC031 (2026-12-26)](DOC033/DOC033_LEARNING_MATERIALS_COVERAGE.md) — [PR #1793](https://github.com/protoslang/protos/pull/1793), [main `ecf05ef6`](https://github.com/protoslang/protos/commit/ecf05ef67a532a18976da45be4062639f0143d63), 0.5.2-SNAPSHOT; [FULL CI](https://github.com/protoslang/protos/actions/runs/51975882182) and [acceptance](https://github.com/protoslang/protos/actions/runs/51977690887) success. Coverage table for every user-visible change after DOC031, with two new lessons and four new examples. Closes [DOC033 #1792](https://github.com/protoslang/protos/issues/1792).
