@@ -1,0 +1,96 @@
+// Ranges.protos <document> <case> : one process per case, six rounds each.
+// The Latin1 round trip preserves every octet, so it stands in for a native
+// range copy. It copies more than once, so a real operation costs no more.
+Files: import("std:io/files")
+Text: import("std:text")
+
+lineCopy: (source, start, end) => {
+    output: Encoding.UTF8.encode("")
+    index: start
+    while(index < end) { output.add(source[index]); index = index + 1 }
+    output
+}
+nativeCopy: (source) => { Encoding.Latin1.encode(Encoding.Latin1.decode(source)) }
+
+// The starts of all the lines, and the end of the text.
+lineStarts: (bytes) => {
+    count: 1
+    for(octet in bytes) { if(octet == 10) { count = count + 1 } }
+    starts: Array(0)
+    while(starts.size() < count + 1) { starts = Array(...starts, ...starts) }
+    slot: 1
+    index: 0
+    for(octet in bytes) {
+        index = index + 1
+        if(octet == 10) { starts[slot] = index; slot = slot + 1 }
+    }
+    starts[slot] = index
+    { starts: starts; count: slot }
+}
+
+readParts: (file) => {
+    parts: Array()
+    done: false
+    while(!done) {
+        chunk: file.read(65536).value()
+        if(chunk === null) { done = true } else { parts = Array(...parts, Encoding.Latin1.decode(chunk)) }
+    }
+    Encoding.Latin1.encode("".concat(...parts))
+}
+
+run: () => {
+    located: hostPaths.locate(process.args()[0], followLink: true).value()
+    fs: located.filesystem
+    path: located.path
+    name: process.args()[1]
+    bytes: null
+    text: null
+    lines: null
+    pieces: null
+    if((name != "read-loop") && (name != "read-native")) {
+        bytes = Files.readAllBytes(fs, path).value()
+        text = Encoding.UTF8.decode(bytes)
+        if((name == "lines-loop") || (name == "lines-native")) { lines = lineStarts(bytes) }
+        if(name == "lines-native") {
+            pieces = Array(null)
+            while(pieces.size() < lines.count) { pieces = Array(...pieces, ...pieces) }
+            i: 0
+            while(i < lines.count) {
+                pieces[i] = lineCopy(bytes, lines.starts[i], lines.starts[i + 1])
+                i = i + 1
+            }
+        }
+    }
+    round: 1
+    while(round <= 6) {
+        total: 0
+        before: timing.monotonicNanoseconds()
+        if(name == "copy-loop") { total = lineCopy(bytes, 0, bytes.size()).size() }
+        if(name == "copy-native") { total = nativeCopy(bytes).size() }
+        if(name == "slice-loop") { total = Text.slice(text, 0, text.size()).size() }
+        if(name == "read-loop") { total = Files.readAllBytes(fs, path).value().size() }
+        if(name == "read-native") {
+            file: fs.open(path).value()
+            total = readParts(file).size()
+            file.close().value()
+        }
+        if(name == "lines-loop") {
+            i: 0
+            while(i < lines.count) {
+                total = total + Encoding.UTF8.decode(lineCopy(bytes, lines.starts[i], lines.starts[i + 1])).size()
+                i = i + 1
+            }
+        }
+        if(name == "lines-native") {
+            i: 0
+            while(i < lines.count) {
+                total = total + Encoding.UTF8.decode(nativeCopy(pieces[i])).size()
+                i = i + 1
+            }
+        }
+        elapsed: timing.monotonicNanoseconds() - before
+        print(name + " " + Text.decimal(round) + " " + Text.decimal(elapsed.div(1000)) + " us " + Text.decimal(total))
+        round = round + 1
+    }
+}
+run()

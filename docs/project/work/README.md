@@ -1,5 +1,7 @@
 # Work-item records
 
+- [D324 — Bulk operations on ranges of text and Bytes (2026-12-27)](D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md) — decision packet for [D324 #1852](https://github.com/protoslang/protos/issues/1852); candidate F [ratified](../decisions/language/D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md).
+
 - [D323 — JSON formats, Base64, URL parameters and file times (2026-12-27)](D323/D323_SCRIPT_FORMATS_PACKET.md) — decision packet for [D323 #1833](https://github.com/protoslang/protos/issues/1833); candidate B [ratified](../decisions/language/D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md).
 
 - [D322 — Standard Library operations for scripts (2026-12-27)](D322/D322_SCRIPT_BASICS_PACKET.md) — decision packet for [D322 #1814](https://github.com/protoslang/protos/issues/1814); candidate C [ratified](../decisions/language/D322_C_SCRIPT_BASICS_RATIFIED_2026_12_27.md).
