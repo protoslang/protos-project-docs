@@ -1,5 +1,6 @@
 # Historical and immutable evidence
 
+- [I243 / D327 — `LLVM.load`: checks before the implementation, validation and cost (2026-12-28)](I243/I243_PRECHECK_AND_VALIDATION_2026_12_28.md) — JVM and Native 0.5.37 with LLVM 23.1.7, before publication. Evidence for [I243 #1932](https://github.com/protoslang/protos/issues/1932).
 - [D329 — Comparison of candidates and source review (2026-12-28)](D329/D329_COMPARISON_AND_SOURCE_REVIEW_2026_12_28.md) — [D329 #1935](https://github.com/protoslang/protos/issues/1935). Reading only; no program was run. Used by the [ratification](../decisions/language/D329_EXTRACTED_CLOSURE_SLOTS_AND_FACTORY_RECEIVERS_RATIFIED_2026_12_28.md).
 
 - [I241 / D328 — `FFI.bindPointer`: publication and validation (2026-12-28)](I241/I241_PUBLICATION_AND_VALIDATION_2026_12_28.md) — [PR #1931](https://github.com/protoslang/protos/pull/1931), [main `e56bc325`](https://github.com/protoslang/protos/commit/e56bc325d5830cd9145388aa0d02792029660fa3), 0.5.37-SNAPSHOT; [FULL CI 34/34](https://github.com/protoslang/protos/actions/runs/52343399160) and [acceptance](https://github.com/protoslang/protos/actions/runs/52346012297) success. Implements [D328](../decisions/language/D328_CALL_C_FUNCTION_THROUGH_POINTER_RATIFIED_2026_12_28.md). Closes [I241 #1927](https://github.com/protoslang/protos/issues/1927).
