@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D325-C — ratified scalar values of a String as Integers (2026-12-28)](D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md) — [decision packet](../../work/D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md); [D325 #1858](https://github.com/protoslang/protos/issues/1858). Ratified; implementation pending.
+
 - [D324-F — ratified ranges of Bytes and text (2026-12-27)](D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md) — [decision packet](../../work/D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md); [D324 #1852](https://github.com/protoslang/protos/issues/1852), [I235 #1857](https://github.com/protoslang/protos/issues/1857). Ratified and [implemented](../../evidence/I235/I235_D324_F_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md).
 
 - [D323-B — ratified JSON formats, Base64 and URL parameters (2026-12-27)](D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md) — [decision packet](../../work/D323/D323_SCRIPT_FORMATS_PACKET.md); [D323 #1833](https://github.com/protoslang/protos/issues/1833), [I234 #1836](https://github.com/protoslang/protos/issues/1836). Ratified; implemented by I234 in [main `d5bb54a5`](https://github.com/protoslang/protos/commit/d5bb54a58a3e83dd8b98181926a790760dcb68c5). File times are deferred.

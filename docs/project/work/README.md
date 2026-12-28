@@ -1,5 +1,7 @@
 # Work-item records
 
+- [D325 — Scalar values of a String and search for a set: decision packet](D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md) — [D325 #1858](https://github.com/protoslang/protos/issues/1858). Candidate C was [ratified](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md).
+
 - [D324 — Bulk operations on ranges of text and Bytes (2026-12-27)](D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md) — decision packet for [D324 #1852](https://github.com/protoslang/protos/issues/1852); candidate F [ratified](../decisions/language/D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md).
 
 - [D323 — JSON formats, Base64, URL parameters and file times (2026-12-27)](D323/D323_SCRIPT_FORMATS_PACKET.md) — decision packet for [D323 #1833](https://github.com/protoslang/protos/issues/1833); candidate B [ratified](../decisions/language/D323_B_SCRIPT_FORMATS_RATIFIED_2026_12_27.md).

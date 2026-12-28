@@ -1,0 +1,180 @@
+// Measure.protos <document> <case> : one case per process, eight rounds.
+// *-decode is the part of *-total that operation C could remove at most.
+// find-*-loop scans octet by octet; find-*-native makes one native call for
+// each stop, as a stand-in for operation D. Its stops are computed beforehand.
+Files: import("std:io/files")
+Text: import("std:text")
+
+sized: (count, value) => {
+    result: Array(value)
+    while(result.size() < count) { result = Array(...result, ...result) }
+    result
+}
+tableOf: (stops) => {
+    table: sized(256, false)
+    for(octet in Encoding.UTF8.encode(stops)) { table[octet] = true }
+    table.freeze()
+}
+countStops: (bytes, table) => {
+    limit: bytes.size()
+    found: 0
+    index: 0
+    while(index < limit) {
+        if(table[bytes[index]]) { found = found + 1 }
+        index = index + 1
+    }
+    found
+}
+stopsOf: (bytes, table) => {
+    stops: sized(countStops(bytes, table) + 1, 0)
+    slot: 0
+    index: 0
+    while(index < bytes.size()) {
+        if(table[bytes[index]]) { stops[slot] = index; slot = slot + 1 }
+        index = index + 1
+    }
+    { stops: stops; count: slot }
+}
+visitStops: (bytes, found) => {
+    sink: Encoding.UTF8.encode("")
+    stops: found.stops
+    count: found.count
+    start: 0
+    index: 0
+    while(index < count) {
+        stop: stops[index]
+        sink.addRange(bytes, start, stop)
+        start = stop + 1
+        index = index + 1
+    }
+    index
+}
+
+// A tighter library-only decoder: ASCII runs take the short path.
+plainTable: () => {
+    table: sized(256, false)
+    octet: 0
+    while(octet < 128) { table[octet] = true; octet = octet + 1 }
+    table.freeze()
+}
+plain: plainTable()
+tightScalars: (text, filled) => {
+    count: text.size()
+    bytes: Encoding.UTF8.encode(text)
+    limit: bytes.size()
+    // The sentinel ends the last ASCII run.
+    bytes.add(255)
+    scalars: filled(count, 0)
+    offset: 0
+    index: 0
+    while(index < limit) {
+        value: bytes[index]
+        while(plain[value]) {
+            scalars[offset] = value
+            offset = offset + 1
+            index = index + 1
+            value = bytes[index]
+        }
+        if(index < limit) {
+            if(value < 224) {
+                value = (value - 192) * 64 + bytes[index + 1] - 128
+                index = index + 2
+            } else {
+                if(value < 240) {
+                    value = ((value - 224) * 64 + bytes[index + 1] - 128) * 64 + bytes[index + 2] - 128
+                    index = index + 3
+                } else {
+                    value = (((value - 240) * 64 + bytes[index + 1] - 128) * 64 + bytes[index + 2] - 128) * 64 + bytes[index + 3] - 128
+                    index = index + 4
+                }
+            }
+            scalars[offset] = value
+            offset = offset + 1
+        }
+    }
+    scalars
+}
+
+// Each preparation answers a closure that does the work of one round.
+prepare: (name, text) => {
+    work: null
+    if(name == "encode") { work = () => { Encoding.UTF8.encode(text).size() } }
+    if(name == "regex-decode") {
+        Arrays: import("std:collections/array")
+        Ranges: import("./lib/regex/Ranges.protos")
+        Scalars: import("./lib/regex/Scalars.protos")
+        operations: Scalars.create(Ranges.create(Arrays).slotValue("sized"))
+        work = () => { operations.newInput(text).size }
+    }
+    if(name == "regex-search-total") {
+        Regex: import("std:regex/regex")
+        pattern: Regex.compile("zqzq")
+        work = () => { if(pattern.search(text) === null) { 0 } else { 1 } }
+    }
+    if(name == "regex-find-total") {
+        Regex: import("std:regex/regex")
+        pattern: Regex.compile("[A-Z][a-z]+")
+        work = () => { pattern.findAll(text).size() }
+    }
+    if(name == "graphemes-decode") {
+        Segmentation: import("./lib/graphemes/Segmentation.protos")
+        work = () => { Segmentation.scalars(text).size() }
+    }
+    if((name == "tight-decode") || (name == "graphemes-now") || (name == "graphemes-tight") || (name == "graphemes-free")) {
+        Local: import("./lib/graphemes/Segmentation.protos")
+        filled: Local.slotValue("filled")
+        segmenter: Local.canonical
+        if(name == "tight-decode") { work = () => { tightScalars(text, filled).size() } }
+        if(name == "graphemes-now") { work = () => { segmenter.segment(Local.scalars(text)).size() } }
+        if(name == "graphemes-tight") { work = () => { segmenter.segment(tightScalars(text, filled)).size() } }
+        if(name == "graphemes-free") {
+            // The scalars exist beforehand: operation C at no cost.
+            ready: Local.scalars(text)
+            work = () => { segmenter.segment(ready).size() }
+        }
+    }
+    if(name == "graphemes-total") {
+        Graphemes: import("std:text/graphemes")
+        work = () => { Graphemes.boundaries(text).size() }
+    }
+    if(name == "markdown-decode") {
+        Source: import("./lib/markdown/Source.protos")
+        work = () => { Source.prepare(text).lines.size() }
+    }
+    if(name == "markdown-total") {
+        Markdown: import("std:markdown")
+        work = () => { Markdown.parse(text, profile: "commonmark-0.31.2-gfm-extensions").children.size() }
+    }
+    stops: null
+    if((name == "find-markdown-loop") || (name == "find-markdown-native")) { stops = "\n!&*<[\\]_`~@wh" }
+    if((name == "find-lines-loop") || (name == "find-lines-native")) { stops = "\n\r" }
+    if((name == "find-html-loop") || (name == "find-html-native")) { stops = "&<>\r" }
+    if(stops !== null) {
+        bytes: Encoding.UTF8.encode(text)
+        table: tableOf(stops)
+        if((name == "find-markdown-loop") || (name == "find-lines-loop") || (name == "find-html-loop")) {
+            work = () => { countStops(bytes, table) }
+        } else {
+            found: stopsOf(bytes, table)
+            work = () => { visitStops(bytes, found) }
+        }
+    }
+    if(work === null) { Error().signal() }
+    work
+}
+
+run: () => {
+    located: hostPaths.locate(process.args()[0], followLink: true).value()
+    text: Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+    name: process.args()[1]
+    work: prepare(name, text)
+    round: 1
+    while(round <= 8) {
+        before: timing.monotonicNanoseconds()
+        total: work()
+        elapsed: timing.monotonicNanoseconds() - before
+        print(name + " " + Text.decimal(round) + " " + Text.decimal(elapsed.div(1000)) + " us " + Text.decimal(total))
+        round = round + 1
+    }
+}
+run()
