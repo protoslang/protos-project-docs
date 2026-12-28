@@ -1,0 +1,49 @@
+// Main.protos time <document> <rounds>  : phases of each round, nanoseconds
+// Main.protos pages <list of documents> : SHA-256 of the HTML of each document
+MarkdownLibrary: import("std:markdown")
+Html: import("std:html")
+Files: import("std:io/files")
+Site: import("./Site/Markdown.protos")
+Text: import("./Site/Text.protos")
+
+catalog: { revision: Text.repeat("a", 40); treeSha: Text.repeat("b", 40); entries: Array() }
+read: (name) => {
+    located: hostPaths.locate(name, followLink: true).value()
+    Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+}
+number: (text) => {
+    value: 0
+    for(octet in Encoding.UTF8.encode(text)) { value = (value * 10) + (octet - 48) }
+    value
+}
+parse: (source) => {
+    MarkdownLibrary.parse(source, profile: "commonmark-0.31.2-gfm-extensions", positions: false)
+}
+freshContext: () => { Site.makeContext("spec/document.md", catalog.revision, catalog) }
+render: (node) => { Html.render(node, limits: %{ "maxOutputBytes": 4194304 }) }
+sha: (html) => { Text.sha256Hex(Encoding.UTF8.encode(html)) }
+
+time: (name, rounds) => {
+    source: read(name)
+    round: 1
+    while(round <= rounds) {
+        tree: parse(source)
+        projection: freshContext()
+        t0: timing.monotonicNanoseconds()
+        node: Site.project(tree, projection, false)
+        t1: timing.monotonicNanoseconds()
+        html: render(node)
+        t2: timing.monotonicNanoseconds()
+        print("round " + Text.decimal(round) + " " + Text.decimal(t1 - t0) + " " + Text.decimal(t2 - t1))
+        if(round == rounds) { print("html " + sha(html)) }
+        round = round + 1
+    }
+}
+pages: (list) => {
+    Text.split(read(list), "\n").each((name) => {
+        if(name.size() > 0) { print(sha(render(Site.render(read(name), freshContext()).node)) + " " + name) }
+    })
+}
+
+arguments: process.args()
+if(arguments[0] == "time") { time(arguments[1], number(arguments[2])) } else { pages(arguments[1]) }
