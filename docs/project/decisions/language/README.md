@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D327-B — ratified `LLVM.load`, which runs compiled code in the process (2026-12-28)](D327_B_RUN_COMPILED_CODE_WITH_LLVM_LOAD_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D327/D327_FINAL_CONTRACT_REVIEW_2026_12_28.md); decision packet in [D327 #1922](https://github.com/protoslang/protos/issues/1922); implementation in [I243 #1932](https://github.com/protoslang/protos/issues/1932)
+
 - [D328 — ratified `FFI.bindPointer`, a call to a C function through a pointer (2026-12-28)](D328_CALL_C_FUNCTION_THROUGH_POINTER_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D328/D328_CONTRACT_REVIEW_2026_12_28.md); decision packet in [D328 #1924](https://github.com/protoslang/protos/issues/1924); implementation in [I241 #1927](https://github.com/protoslang/protos/issues/1927)
 
 - [D326-A — ratified `std:llvm` API for IR and object files (2026-12-28)](D326_A_STD_LLVM_IR_AND_OBJECT_FILES_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D326/D326_STD_LLVM_FEASIBILITY_2026_12_28.md); decision packet in [D326 #1914](https://github.com/protoslang/protos/issues/1914); [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). Ratified; implementation pending.
