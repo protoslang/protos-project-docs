@@ -1,0 +1,111 @@
+// Same.protos <listing>: both versions answer the same pieces, trees and failures.
+OldLexer: import("./variants/base/source/lexer/Lexer.protos")
+OldParser: import("./variants/base/source/parser/Parser.protos")
+NewLexer: import("./variants/@NEW@/source/lexer/Lexer.protos")
+NewParser: import("./variants/@NEW@/source/parser/Parser.protos")
+OldFrontend: import("./variants/base/source/internal/Frontend.protos")
+NewFrontend: import("./variants/@NEW@/source/internal/Frontend.protos")
+Schema: import("./variants/base/source/internal/WrittenTreeComparison.protos")
+Files: import("std:io/files")
+Text: import("std:text")
+read: (name) => { located: hostPaths.locate(name, followLink: true).value(); Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value() }
+tally: { files: 0; pieces: 0; nodes: 0; errors: 0 }
+different: (what) => { print("DIFFERENT " + what); Error().signal() }
+eq: (a, b, what) => {
+    if((a === null) || (b === null)) { if(a !== b) { different(what) } } else { if(a != b) { different(what) } }
+}
+slots: ["code", "start", "end", "limit", "maximum", "hostOffset", "hostMessage"]
+attempt: (body) => {
+    Error.handle(() => { { value: body(); error: null } }, (e) => { { value: null; error: e } })
+}
+// Answers whether both succeeded.
+outcome: (a, b, name) => {
+    if((a.error === null) != (b.error === null)) { different(name + " outcome") }
+    if(a.error !== null) {
+        tally.errors = tally.errors + 1
+        for(s in slots) {
+            if(a.error.hasSlot(s) != b.error.hasSlot(s)) { different(name + " error slot " + s) }
+            if(a.error.hasSlot(s)) { eq(a.error.slotValue(s), b.error.slotValue(s), name + " error " + s) }
+        }
+    }
+    a.error === null
+}
+spans: (a, b, what) => {
+    if((a === null) || (b === null)) { eq(a, b, what) } else { eq(a.start, b.start, what); eq(a.end, b.end, what) }
+}
+trees: (one, two, name) => {
+    stack: { a: one; b: two; next: null }
+    while(stack !== null) {
+        a: stack.a
+        b: stack.b
+        stack = stack.next
+        tally.nodes = tally.nodes + 1
+        eq(a.kind, b.kind, name); eq(a.start, b.start, name); eq(a.end, b.end, name)
+        for(v in Schema.schema[a.kind]) {
+            x: a.slotValue(v[0])
+            y: b.slotValue(v[0])
+            what: name + " " + a.kind + "." + v[0]
+            if((x === null) || (y === null)) { eq(x, y, what) } else {
+                role: v[1]
+                if((role == "node") || (role == "optional")) { stack = { a: x; b: y; next: stack } }
+                if(role == "nodes") {
+                    eq(x.size(), y.size(), what)
+                    k: 0
+                    while(k < x.size()) { stack = { a: x[k]; b: y[k]; next: stack }; k = k + 1 }
+                }
+                if((role == "span") || (role == "optionalSpan")) { spans(x, y, what) }
+                if((role == "text") || (role == "optionalText") || (role == "value")) { eq(x, y, what) }
+            }
+        }
+    }
+}
+lexed: (a, b, name) => {
+    eq(a.pieces.size(), b.pieces.size(), name + " piece count")
+    eq(a.diagnostics.size(), b.diagnostics.size(), name + " diagnostic count")
+    k: 0
+    while(k < a.pieces.size()) {
+        x: a.pieces[k]
+        y: b.pieces[k]
+        eq(x.kind, y.kind, name); eq(x.start, y.start, name); eq(x.end, y.end, name); eq(x.rawText, y.rawText, name); eq(x.lexeme, y.lexeme, name)
+        eq(x.escapeSpans.size(), y.escapeSpans.size(), name)
+        j: 0
+        while(j < x.escapeSpans.size()) { spans(x.escapeSpans[j], y.escapeSpans[j], name); j = j + 1 }
+        k = k + 1
+    }
+    k = 0
+    while(k < a.diagnostics.size()) { eq(a.diagnostics[k].code, b.diagnostics[k].code, name); spans(a.diagnostics[k], b.diagnostics[k], name); k = k + 1 }
+    tally.pieces = tally.pieces + k
+}
+factNames: ["sequenceSeparators", "singleParameterClosureForms", "trailingClosureOrigins", "contextualElseOrigins", "contextualUntilOrigins"]
+check: (text, name) => {
+    a: attempt(() => { OldLexer.lex(text, recover: true) })
+    b: attempt(() => { NewLexer.lex(text, recover: true) })
+    if(outcome(a, b, name)) { lexed(a.value, b.value, name) }
+    size: text.size()
+    a = attempt(() => { OldFrontend.parseTooling(text, 262144, 262145, 524290, 1024) })
+    b = attempt(() => { NewFrontend.parseTooling(text, 262144, 262145, 524290, 1024) })
+    if(outcome(a, b, name)) {
+        trees(a.value.root, b.value.root, name)
+        for(f in factNames) { eq(a.value.facts.slotValue(f).size(), b.value.facts.slotValue(f).size(), name + f) }
+    }
+    a = attempt(() => { OldFrontend.sourceRoot(text) })
+    b = attempt(() => { NewFrontend.sourceRoot(text) })
+    if(outcome(a, b, name)) { trees(a.value, b.value, name) }
+    // Exact limits: the first failure must be the same for every small budget.
+    if(size < 90) {
+        for(limit in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 17, 20, 25, 30, 40]) {
+            for(which in [0, 1, 2]) {
+                pieces: 262145; records: 524290; depth: 1024
+                if(which == 0) { pieces = limit }
+                if(which == 1) { records = limit }
+                if(which == 2) { depth = limit }
+                a = attempt(() => { OldParser.parse(text, maxPieces: pieces, maxRecords: records, maxDepth: depth) })
+                b = attempt(() => { NewParser.parse(text, maxPieces: pieces, maxRecords: records, maxDepth: depth) })
+                if(outcome(a, b, name)) { trees(a.value.root, b.value.root, name) }
+            }
+        }
+    }
+    tally.files = tally.files + 1
+}
+for(name in Text.lines(read(process.args()[0]))) { check(read(name), name) }
+print("same: " + Text.decimal(tally.files) + " sources, " + Text.decimal(tally.nodes) + " nodes, " + Text.decimal(tally.errors) + " equal failures")

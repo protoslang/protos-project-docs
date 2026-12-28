@@ -1,0 +1,38 @@
+== jvm, 5 processes; ms: lexer | engine | total, median (min..max); change against base: median of pairs, faster in
+lex     round  1 base            1105.0 (1074..1279)
+lex     round  1 control         1134.6 (1030..1188)    -3.9%  3 of 5
+lex     round  1 most             838.9 (825..888)   -25.3%  5 of 5
+lex     round  2 base             309.0 (270..313)
+lex     round  2 control          289.1 (200..299)    -7.7%  3 of 5
+lex     round  2 most             100.5 (70..115)   -67.5%  5 of 5
+lex     round  3 base             225.9 (196..255)
+lex     round  3 control          254.6 (211..283)   +11.1%  1 of 5
+lex     round  3 most              88.4 (78..106)   -58.3%  5 of 5
+lex     round  6 base              84.0 (78..96)
+lex     round  6 control           85.7 (82..96)    +0.7%  2 of 5
+lex     round  6 most              71.4 (58..84)   -20.2%  4 of 5
+engine  round  1 base            1485.3 (1352..1546)
+engine  round  1 control         1493.7 (1433..1515)    +1.2%  2 of 5
+engine  round  1 most            1482.5 (1344..1645)    +3.1%  2 of 5
+engine  round  2 base             459.5 (414..478)
+engine  round  2 control          445.6 (351..508)    -0.9%  3 of 5
+engine  round  2 most             408.3 (314..464)   -11.2%  4 of 5
+engine  round  3 base             289.8 (274..318)
+engine  round  3 control          303.9 (277..323)    +2.0%  2 of 5
+engine  round  3 most             292.8 (265..354)    +2.7%  2 of 5
+engine  round  6 base             238.0 (211..266)
+engine  round  6 control          241.1 (213..273)    -6.1%  4 of 5
+engine  round  6 most             226.9 (173..284)   -10.8%  3 of 5
+total   round  1 base            2590.3 (2426..2825)
+total   round  1 control         2621.8 (2489..2641)    +1.4%  2 of 5
+total   round  1 most            2321.4 (2174..2528)   -10.5%  5 of 5
+total   round  2 base             755.8 (684..790)
+total   round  2 control          721.6 (551..805)    -3.3%  3 of 5
+total   round  2 most             506.0 (384..579)   -34.0%  5 of 5
+total   round  3 base             522.2 (494..535)
+total   round  3 control          575.1 (500..606)   +13.4%  2 of 5
+total   round  3 most             381.2 (343..460)   -25.7%  5 of 5
+total   round  6 base             322.0 (289..362)
+total   round  6 control          323.8 (295..369)    -3.2%  4 of 5
+total   round  6 most             298.4 (231..368)   -13.2%  4 of 5
+waited 12 s, 3 launches on a busy machine (repeated); load (10.7470703125, 13.966796875, 22.29345703125); results /home/vscode/.claude/projects/-workspaces-protos/perf107-bench/results/1228-171507-time

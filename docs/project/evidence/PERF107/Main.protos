@@ -1,0 +1,51 @@
+// Main.protos <listing> <rounds> <mode>
+// mode both : each file lexed, then its pieces parsed (what `parse` does), times of the two steps
+// mode lex  : lexer only
+// mode tree : prints a digest-friendly dump of pieces and tree
+Lexer: import("@LEXER@")
+Engine: import("@ENGINE@")
+JSON: import("std:json/json")
+Files: import("std:io/files")
+Text: import("std:text")
+decimal: Text.decimal
+number: (text) => {
+    value: 0
+    for(octet in Encoding.UTF8.encode(text)) { value = (value * 10) + (octet - 48) }
+    value
+}
+read: (name) => {
+    located: hostPaths.locate(name, followLink: true).value()
+    Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+}
+run: () => {
+    names: Text.lines(read(process.args()[0]))
+    rounds: number(process.args()[1])
+    mode: process.args()[2]
+    sources: Array(...names)
+    k: 0
+    while(k < names.size()) { sources[k] = read(names[k]); k = k + 1 }
+    round: 1
+    while(round <= rounds) {
+        lexing: 0
+        parsing: 0
+        pieces: 0
+        files: ""
+        index: 0
+        while(index < sources.size()) {
+            source: sources[index]
+            t0: timing.monotonicNanoseconds()
+            lexed: Lexer.lex(source, recover: false, maxScalars: 262144, maxPieces: 262145)
+            t1: timing.monotonicNanoseconds()
+            if(mode == "both") { Engine.parse(lexed.pieces, source.size(), 524290, 1024) }
+            t2: timing.monotonicNanoseconds()
+            lexing = lexing + (t1 - t0)
+            parsing = parsing + (t2 - t1)
+            files = files + " " + decimal((t1 - t0).div(1000)) + "/" + decimal((t2 - t1).div(1000))
+            pieces = pieces + lexed.pieces.size()
+            index = index + 1
+        }
+        print("round " + decimal(round) + " " + decimal(lexing) + " " + decimal(parsing) + " " + decimal(pieces) + files)
+        round = round + 1
+    }
+}
+run()

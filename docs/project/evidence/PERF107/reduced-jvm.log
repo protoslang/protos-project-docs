@@ -1,0 +1,38 @@
+== jvm, 7 processes; ms: lexer | engine | total, median (min..max); change against base: median of pairs, faster in
+lex     round  1 base            1092.2 (977..1248)
+lex     round  1 kept             835.4 (750..868)   -23.4%  7 of 7
+lex     round  1 lexslots         836.0 (796..890)   -24.3%  7 of 7
+lex     round  2 base             247.5 (225..557)
+lex     round  2 kept              98.1 (74..111)   -61.8%  7 of 7
+lex     round  2 lexslots          99.8 (77..114)   -65.9%  7 of 7
+lex     round  3 base             228.7 (96..264)
+lex     round  3 kept              76.9 (63..99)   -65.0%  7 of 7
+lex     round  3 lexslots          84.6 (62..96)   -64.2%  7 of 7
+lex     round  6 base              88.1 (67..99)
+lex     round  6 kept              56.4 (47..77)   -32.9%  5 of 7
+lex     round  6 lexslots          72.9 (63..84)   -16.0%  6 of 7
+engine  round  1 base            1329.5 (1303..1429)
+engine  round  1 kept            1402.8 (1345..1483)    +3.1%  1 of 7
+engine  round  1 lexslots        1421.2 (1375..1607)    +7.5%  2 of 7
+engine  round  2 base             386.4 (326..463)
+engine  round  2 kept             410.5 (321..474)    +6.2%  3 of 7
+engine  round  2 lexslots         393.7 (302..442)    +0.7%  3 of 7
+engine  round  3 base             284.8 (268..344)
+engine  round  3 kept             252.7 (239..320)   -10.9%  6 of 7
+engine  round  3 lexslots         294.6 (221..332)   -11.8%  4 of 7
+engine  round  6 base             229.3 (185..260)
+engine  round  6 kept             174.8 (147..232)   -15.5%  5 of 7
+engine  round  6 lexslots         231.0 (197..254)    +2.3%  3 of 7
+total   round  1 base            2453.5 (2299..2554)
+total   round  1 kept            2245.9 (2140..2309)    -9.0%  7 of 7
+total   round  1 lexslots        2231.2 (2199..2497)    -7.6%  6 of 7
+total   round  2 base             635.6 (561..929)
+total   round  2 kept             505.9 (407..585)   -31.3%  7 of 7
+total   round  2 lexslots         499.0 (380..542)   -32.2%  7 of 7
+total   round  3 base             514.7 (373..604)
+total   round  3 kept             322.3 (302..418)   -32.6%  7 of 7
+total   round  3 lexslots         385.7 (288..428)   -25.1%  7 of 7
+total   round  6 base             317.4 (257..359)
+total   round  6 kept             226.7 (196..309)   -19.4%  5 of 7
+total   round  6 lexslots         304.0 (260..338)    -1.6%  4 of 7
+waited 2 s, 0 launches on a busy machine (repeated); load (10.63623046875, 11.03173828125, 18.87939453125); results /home/vscode/.claude/projects/-workspaces-protos/perf107-bench/results/1228-171935-time

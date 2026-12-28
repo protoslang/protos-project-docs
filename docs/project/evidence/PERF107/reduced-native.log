@@ -1,0 +1,62 @@
+== native, 9 processes; ms: lexer | engine | total, median (min..max); change against base: median of pairs, faster in
+lex     round  1 base             274.4 (256..319)
+lex     round  1 control          267.1 (250..297)    +0.9%  4 of 9
+lex     round  1 kept             152.8 (146..164)   -44.9%  9 of 9
+lex     round  1 lexslots         153.0 (144..164)   -46.9%  9 of 9
+lex     round  1 lexslots-nodispatch   199.0 (187..214)   -28.7%  9 of 9
+lex     round  2 base             172.1 (156..202)
+lex     round  2 control          165.5 (151..179)    -3.0%  7 of 9
+lex     round  2 kept             109.4 (89..141)   -35.8%  9 of 9
+lex     round  2 lexslots         101.5 (86..118)   -42.5%  9 of 9
+lex     round  2 lexslots-nodispatch   123.3 (111..133)   -29.7%  9 of 9
+lex     round  3 base             140.3 (123..163)
+lex     round  3 control          134.7 (122..157)    +0.6%  3 of 9
+lex     round  3 kept              83.5 (77..97)   -39.3%  9 of 9
+lex     round  3 lexslots          80.2 (75..91)   -43.2%  9 of 9
+lex     round  3 lexslots-nodispatch   103.8 (94..120)   -24.5%  9 of 9
+lex     round  6 base             135.9 (122..153)
+lex     round  6 control          128.9 (121..150)    -8.2%  5 of 9
+lex     round  6 kept              49.9 (46..53)   -62.3%  9 of 9
+lex     round  6 lexslots          48.3 (43..62)   -62.7%  9 of 9
+lex     round  6 lexslots-nodispatch    96.4 (89..116)   -25.5%  9 of 9
+engine  round  1 base             398.4 (353..443)
+engine  round  1 control          395.4 (374..427)    -1.5%  5 of 9
+engine  round  1 kept             382.6 (370..399)    -3.7%  5 of 9
+engine  round  1 lexslots         389.4 (373..448)    +0.4%  4 of 9
+engine  round  1 lexslots-nodispatch   403.5 (385..455)    +2.6%  3 of 9
+engine  round  2 base             306.2 (277..338)
+engine  round  2 control          303.0 (263..344)    -2.9%  6 of 9
+engine  round  2 kept             285.5 (255..324)    -7.9%  7 of 9
+engine  round  2 lexslots         316.5 (263..346)    +2.3%  4 of 9
+engine  round  2 lexslots-nodispatch   297.1 (280..343)    +1.5%  3 of 9
+engine  round  3 base             251.8 (239..318)
+engine  round  3 control          262.3 (251..305)    +2.9%  3 of 9
+engine  round  3 kept             243.0 (225..278)    -6.2%  7 of 9
+engine  round  3 lexslots         249.9 (227..294)    -4.1%  6 of 9
+engine  round  3 lexslots-nodispatch   249.3 (236..268)    -0.0%  5 of 9
+engine  round  6 base             172.8 (162..190)
+engine  round  6 control          161.7 (160..185)    -7.3%  7 of 9
+engine  round  6 kept             151.2 (134..164)   -10.6%  9 of 9
+engine  round  6 lexslots         150.9 (139..185)   -14.5%  7 of 9
+engine  round  6 lexslots-nodispatch   148.3 (142..173)   -12.6%  8 of 9
+total   round  1 base             684.1 (624..717)
+total   round  1 control          665.8 (633..724)    -4.5%  6 of 9
+total   round  1 kept             531.7 (523..563)   -22.2%  9 of 9
+total   round  1 lexslots         541.6 (523..599)   -17.8%  9 of 9
+total   round  1 lexslots-nodispatch   606.2 (577..663)    -8.7%  9 of 9
+total   round  2 base             485.4 (437..511)
+total   round  2 control          458.5 (427..516)    -6.2%  7 of 9
+total   round  2 kept             394.8 (361..446)   -17.3%  8 of 9
+total   round  2 lexslots         418.0 (366..455)   -11.6%  9 of 9
+total   round  2 lexslots-nodispatch   417.2 (398..474)    -8.5%  9 of 9
+total   round  3 base             385.7 (373..481)
+total   round  3 control          413.6 (374..460)    +6.2%  3 of 9
+total   round  3 kept             326.5 (304..375)   -17.7%  9 of 9
+total   round  3 lexslots         329.7 (309..385)   -17.4%  9 of 9
+total   round  3 lexslots-nodispatch   357.3 (333..375)   -11.4%  9 of 9
+total   round  6 base             311.3 (293..319)
+total   round  6 control          302.5 (286..316)    -1.2%  6 of 9
+total   round  6 kept             200.5 (180..216)   -34.9%  9 of 9
+total   round  6 lexslots         202.7 (182..247)   -36.4%  9 of 9
+total   round  6 lexslots-nodispatch   244.7 (233..282)   -18.1%  9 of 9
+waited 2 s, 1 launches on a busy machine (repeated); load (7.2548828125, 11.26953125, 20.19189453125); results /home/vscode/.claude/projects/-workspaces-protos/perf107-bench/results/1228-171728-time

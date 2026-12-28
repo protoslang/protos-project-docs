@@ -1,0 +1,38 @@
+== native, 9 processes; ms: lexer | engine | total, median (min..max); change against base: median of pairs, faster in
+lex     round  1 base             275.2 (264..311)
+lex     round  1 control          274.7 (254..279)    -4.5%  7 of 9
+lex     round  1 final            157.2 (143..188)   -46.7%  9 of 9
+lex     round  2 base             158.7 (152..197)
+lex     round  2 control          162.2 (139..174)    -1.5%  5 of 9
+lex     round  2 final            104.0 (86..124)   -42.0%  9 of 9
+lex     round  3 base             136.4 (126..143)
+lex     round  3 control          123.6 (118..147)    -2.5%  7 of 9
+lex     round  3 final             80.6 (72..99)   -39.4%  9 of 9
+lex     round  6 base             133.8 (119..141)
+lex     round  6 control          122.2 (116..137)    -4.5%  6 of 9
+lex     round  6 final             48.0 (45..72)   -62.1%  9 of 9
+engine  round  1 base             376.5 (348..441)
+engine  round  1 control          379.2 (351..407)    +0.6%  4 of 9
+engine  round  1 final            373.6 (350..440)    +3.9%  4 of 9
+engine  round  2 base             282.8 (261..330)
+engine  round  2 control          285.4 (258..313)    -0.6%  5 of 9
+engine  round  2 final            309.6 (277..347)    +4.4%  3 of 9
+engine  round  3 base             244.8 (226..254)
+engine  round  3 control          247.0 (234..271)    +0.7%  3 of 9
+engine  round  3 final            260.9 (240..304)    +7.1%  1 of 9
+engine  round  6 base             171.1 (138..204)
+engine  round  6 control          150.3 (137..168)   -12.5%  5 of 9
+engine  round  6 final            152.7 (133..217)   -10.7%  7 of 9
+total   round  1 base             671.6 (615..752)
+total   round  1 control          646.9 (627..661)    -2.2%  5 of 9
+total   round  1 final            520.6 (508..625)   -17.3%  9 of 9
+total   round  2 base             441.1 (413..495)
+total   round  2 control          440.5 (408..485)    -2.1%  6 of 9
+total   round  2 final            413.6 (365..458)    -6.4%  7 of 9
+total   round  3 base             380.3 (353..391)
+total   round  3 control          373.8 (357..418)    -1.2%  7 of 9
+total   round  3 final            344.0 (313..385)   -11.3%  7 of 9
+total   round  6 base             297.2 (256..345)
+total   round  6 control          282.5 (256..301)    -5.9%  6 of 9
+total   round  6 final            200.7 (180..287)   -34.0%  8 of 9
+waited 136 s, 14 launches on a busy machine (repeated); load (18.8388671875, 14.85498046875, 15.3388671875); results /home/vscode/.claude/projects/-workspaces-protos/perf107-bench/results/1228-173054-time
