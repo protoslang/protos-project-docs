@@ -1,10 +1,36 @@
-# I243 / D327 — `LLVM.load`: checks before the implementation, validation and cost
+# I243 / D327 — `LLVM.load`: publication, validation and cost
 
-Historical, non-normative evidence for [I243 #1932](https://github.com/protoslang/protos/issues/1932), which implements [D327](../../decisions/language/D327_B_RUN_COMPILED_CODE_WITH_LLVM_LOAD_RATIFIED_2026_12_28.md). Recorded 2026-12-28, before publication: the change was not yet committed.
+Historical, non-normative evidence for [I243 #1932](https://github.com/protoslang/protos/issues/1932), which implements [D327](../../decisions/language/D327_B_RUN_COMPILED_CODE_WITH_LLVM_LOAD_RATIFIED_2026_12_28.md). Recorded 2026-12-28. The sections from "Checked first" to "Cost" were written before publication; "Publication" and "Checks on the integrated revision" were added after it.
 
 - Base: [`e56bc325`](https://github.com/protoslang/protos/commit/e56bc325d5830cd9145388aa0d02792029660fa3), 0.5.37-SNAPSHOT, built locally for the JVM and Native.
 - Linux x86-64, LLVM 23.1.7 from conda-forge (`libllvm23`).
 - The agent ran everything, with the maintainer's permission for this task.
+
+## Publication
+
+| | |
+|---|---|
+| Pull Request | [#1940](https://github.com/protoslang/protos/pull/1940), merged 2026-12-28 18:33:19 UTC |
+| Integrated revision | [`af32f93f3376cb4a42dba25d770ea6fffc3fcefe`](https://github.com/protoslang/protos/commit/af32f93f3376cb4a42dba25d770ea6fffc3fcefe), 0.5.39-SNAPSHOT, specification revision 0.1.556 |
+| Base of the change | `887ee735c9f5db97c99a2933c0fbf45d9fa8c905` |
+| Substantive head | `fd12988ffccf911fac662f87934da64a1ce1711d` |
+| FULL validation of that head | [CI 52354402967](https://github.com/protoslang/protos/actions/runs/52354402967), attempt 1: 34 of 34 jobs |
+| Finalized head | `6667581c975013a100b3878902f204035c5d5e22` |
+| Acceptance (`protos-pr-exhaustive`) | [CI 52358979380](https://github.com/protoslang/protos/actions/runs/52358979380), attempt 1: success |
+| Tree, equal in the finalized and integrated revisions | `684047a9b6e16610f5c7da7d92b5b63ac6e4bb13` |
+
+## Checks on the integrated revision
+
+The `protos/` tree of the integrated revision was exported and its programs were run by hand. The executables are those of the local 0.5.37 build, and the library is the integrated one: its `std:llvm` files are identical to the ones validated before publication.
+
+| Check | JVM | Native |
+|---|---|---|
+| `foreign-provider/llvm/load.protos` | Pass | Pass |
+| `foreign-provider/llvm/object-files.protos` | Not repeated | Pass |
+| A library that reports LLVM 22.1.0: `verify`, `compileObject` and `load` signal `LLVMError` with `"version"` | Pass | Pass |
+| An object file linked by a C compiler: `add(40, 2)` answers 42 | Pass | Pass |
+
+The library with another version was a small C file with only `LLVMGetVersion`. The last two rows are also acceptance criteria of [LIB037 #1910](https://github.com/protoslang/protos/issues/1910).
 
 ## Checked first
 
@@ -36,7 +62,7 @@ Historical, non-normative evidence for [I243 #1932](https://github.com/protoslan
 | `std:llvm` corpus; `std:ffi` corpus | 22 and 12 passed |
 | `make check-all` | Passed: 40 Java smoke tests and 1,649 Protos tests |
 
-CI has no LLVM, so it covers only the denial and what needs no library. The FULL validation of the Pull Request is pending.
+CI has no LLVM, so it covers only the denial and what needs no library.
 
 ## Cost
 
