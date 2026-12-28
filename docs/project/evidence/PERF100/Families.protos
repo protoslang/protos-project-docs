@@ -1,0 +1,18 @@
+W: import("./Workloads.protos")
+JSON: import("std:json/json")
+decimal: (value) => { JSON.encode(JSON.number(value, 0)) }
+cases: Array(Array("escape-dense", 4096), Array("escape-attribute-replacements", 4096), Array("escape-unicode", 4096),
+    Array("render-mixed-text", 4096), Array("render-large-text", 4096), Array("render-deep", 128), Array("render-shared", 1024),
+    Array("render-reversed-attributes", 1024), Array("construct-attributes", 1024), Array("construct-small", 1024), Array("document", 64), Array("limit-rejection", 256))
+for(item in cases) {
+    fixture: W.prepare(item[0], item[1])
+    round: 1
+    while(round <= 8) {
+        t0: timing.monotonicNanoseconds()
+        result: W.run(item[0], fixture)
+        t1: timing.monotonicNanoseconds()
+        if(!W.verify(item[0], item[1], result)) { fail() }
+        print("case " + item[0] + " " + decimal(round) + " " + decimal(t1 - t0))
+        round = round + 1
+    }
+}

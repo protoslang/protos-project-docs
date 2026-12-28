@@ -1,0 +1,15 @@
+jar /workspaces/protos/target/protos-0.5.30-SNAPSHOT.jar load (7.47216796875, 6.416015625, 6.37451171875)
+native large process 0 done
+native large process 1 done
+native large process 2 done
+native large process 3 done
+native large process 4 done
+
+ms: median (min..max)                           round 1              round 2
+native large load new                     35.7 (34..47)                    -
+native large construct new             127.2 (122..140)     116.3 (103..128)
+native large render new                299.1 (278..322)     227.2 (216..280)
+native large load newnoscan               34.3 (33..36)                    -
+native large construct newnoscan       123.2 (122..155)     114.9 (103..132)
+native large render newnoscan          248.2 (240..277)     220.8 (206..262)
+large elements 4220 bare 3957 outputs EQUAL

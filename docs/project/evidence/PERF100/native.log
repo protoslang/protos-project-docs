@@ -1,0 +1,23 @@
+jar /workspaces/protos/target/protos-0.5.30-SNAPSHOT.jar load (3.6875, 4.52880859375, 5.8056640625)
+native large process 0 done
+native large process 1 done
+native large process 2 done
+native small process 0 done
+native small process 1 done
+native small process 2 done
+
+ms: median (min..max)                           round 1              round 2              round 6
+native large load base                    33.0 (31..34)                    -                    -
+native large construct base            146.8 (146..152)     157.6 (145..176)        59.8 (55..61)
+native large render base               343.9 (339..352)     244.6 (232..261)        95.4 (86..99)
+native large load new                     33.2 (33..36)                    -                    -
+native large construct new             126.1 (122..129)     110.8 (106..114)        43.4 (40..43)
+native large render new                280.9 (276..302)     227.4 (219..235)        89.8 (89..95)
+native small load base                    31.2 (31..33)                    -                    -
+native small construct base               13.7 (14..14)        12.8 (12..14)        12.6 (12..14)
+native small render base                  32.5 (32..33)        45.5 (44..49)        23.5 (23..24)
+native small load new                     33.4 (33..37)                    -                    -
+native small construct new                12.5 (12..13)        11.5 (11..12)        10.7 (11..11)
+native small render new                   26.4 (26..27)        25.4 (25..26)        20.9 (21..23)
+large elements 4220 bare 3957 outputs EQUAL
+small elements 365 bare 281 outputs EQUAL

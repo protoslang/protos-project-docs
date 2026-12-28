@@ -1,0 +1,13 @@
+ms, medians                          first       new        r5-8       new
+escape-dense                          42.0      25.3        13.3       3.0
+escape-attribute-replacements         88.2      47.8         7.2       6.7
+escape-unicode                         3.5       3.4         2.8       2.7
+render-mixed-text                     72.0      23.8        31.3       5.7
+render-large-text                      7.3       5.9         7.4       5.9
+render-deep                            4.9       4.2         4.7       4.0
+render-shared                         47.1      38.7        37.1      32.4
+render-reversed-attributes            16.9      16.5        14.1      13.2
+construct-attributes                   3.1       3.0         2.9       2.9
+construct-small                      108.9      90.6        84.9      80.5
+document                              73.3      66.2        71.0      62.1
+limit-rejection                        1.1       1.3         0.2       0.1

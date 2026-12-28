@@ -1,0 +1,114 @@
+// Main.protos <document> <rounds> : per round, "load|construct|render <n> <ns>".
+timing0: timing.monotonicNanoseconds()
+Html: import("@LIB@")
+loaded: timing.monotonicNanoseconds() - timing0
+Markdown: import("std:markdown")
+Arrays: import("std:collections/array")
+JSON: import("std:json/json")
+Files: import("std:io/files")
+Sha: import("std:crypto/sha256")
+
+decimal: (value) => { JSON.encode(JSON.number(value, 0)) }
+number: (text) => {
+    value: 0
+    for(octet in Encoding.UTF8.encode(text)) { value = (value * 10) + (octet - 48) }
+    value
+}
+
+// The page as plain data, prepared outside the measured intervals.
+shape: (name, attributes, children) => { { name: name; attributes: attributes; children: children } }
+inside: (node) => { Arrays.map(node.children, (child) => plan(child)) }
+cells: (row, tag, alignments) => {
+    column: 0
+    shape("tr", null, Arrays.map(row.children, (cell) => {
+        align: null
+        if(column < alignments.size()) { align = alignments[column] }
+        column = column + 1
+        attributes: null
+        if(align !== null) { attributes = %{"align": align} }
+        shape(tag, attributes, inside(cell))
+    }))
+}
+headings: { count: 0 }
+plan: (node) => {
+    kind: node.kind
+    if((kind == "text") || (kind == "htmlInline")) { ^node.value }
+    if(kind == "softBreak") { ^"\n" }
+    if(kind == "codeSpan") { ^shape("code", null, Array(node.value)) }
+    if(kind == "paragraph") { ^shape("p", null, inside(node)) }
+    if(kind == "heading") {
+        headings.count = headings.count + 1
+        ^shape("h".concat(decimal(node.level)), %{"id": "section-".concat(decimal(headings.count))}, inside(node))
+    }
+    if(kind == "codeBlock") {
+        ^shape("pre", null, Array(shape("code", %{"class": "language-protos"}, Array(node.value))))
+    }
+    if(kind == "htmlBlock") { ^shape("pre", %{"class": "inert-html"}, Array(node.value)) }
+    if(kind == "list") {
+        name: "ul"
+        if(node.ordered) { name = "ol" }
+        ^shape(name, null, inside(node))
+    }
+    if(kind == "listItem") { ^shape("li", null, inside(node)) }
+    if(kind == "blockquote") { ^shape("blockquote", null, inside(node)) }
+    if(kind == "emphasis") { ^shape("em", null, inside(node)) }
+    if(kind == "strong") { ^shape("strong", null, inside(node)) }
+    if(kind == "strikethrough") { ^shape("del", null, inside(node)) }
+    if(kind == "link") { ^shape("a", %{"href": "/docs/guide.html#part"}, inside(node)) }
+    if(kind == "image") { ^shape("span", %{"class": "image-alt"}, Array("image")) }
+    if(kind == "hardBreak") { ^shape("br", null, Array()) }
+    if(kind == "thematicBreak") { ^shape("hr", null, Array()) }
+    if(kind == "table") {
+        first: true
+        ^shape("table", null, Arrays.map(node.children, (row) => {
+            tag: "td"
+            if(first) { tag = "th" }
+            first = false
+            cells(row, tag, node.alignments)
+        }))
+    }
+    if(kind == "document") { ^shape("main", null, inside(node)) }
+    fail()
+}
+
+elements: { count: 0; bare: 0 }
+tally: (item) => {
+    if(String.recognizes(item)) { ^null }
+    elements.count = elements.count + 1
+    if(item.attributes === null) { elements.bare = elements.bare + 1 }
+    item.children.each((child) => { tally(child) })
+}
+
+build: (item) => {
+    if(String.recognizes(item)) { ^item }
+    children: Arrays.map(item.children, (child) => build(child))
+    if(item.attributes === null) { ^Html.element(item.name, ...children) }
+    Html.element(item.name, item.attributes, ...children)
+}
+
+run: () => {
+    located: hostPaths.locate(process.args()[0], followLink: true).value()
+    source: Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+    rounds: number(process.args()[1])
+    page: plan(Markdown.parse(source, profile: "commonmark-0.31.2-gfm-extensions", positions: false))
+    tally(page)
+    print("load 1 " + decimal(loaded))
+    output: ""
+    round: 1
+    while(round <= rounds) {
+        t0: timing.monotonicNanoseconds()
+        tree: build(page)
+        t1: timing.monotonicNanoseconds()
+        output = Html.render(tree)
+        t2: timing.monotonicNanoseconds()
+        print("construct " + decimal(round) + " " + decimal(t1 - t0))
+        print("render " + decimal(round) + " " + decimal(t2 - t1))
+        round = round + 1
+    }
+    print("elements " + decimal(elements.count) + " bare " + decimal(elements.bare))
+    octets: Encoding.UTF8.encode(output)
+    sum: ""
+    for(octet in Sha.digest(octets)) { sum = sum + decimal(octet) + "." }
+    print("output " + decimal(octets.size()) + " " + sum)
+}
+run()

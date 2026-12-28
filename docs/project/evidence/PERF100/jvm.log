@@ -1,0 +1,23 @@
+jar /workspaces/protos/target/protos-0.5.30-SNAPSHOT.jar load (5.6962890625, 4.94970703125, 5.91259765625)
+jvm large process 0 done
+jvm large process 1 done
+jvm large process 2 done
+jvm small process 0 done
+jvm small process 1 done
+jvm small process 2 done
+
+ms: median (min..max)                           round 1              round 2              round 6
+jvm large load base                    262.9 (257..271)                    -                    -
+jvm large construct base               505.3 (494..524)     151.5 (148..153)        27.7 (26..35)
+jvm large render base                  660.7 (649..672)        68.8 (65..71)        46.9 (45..49)
+jvm large load new                     280.1 (274..281)                    -                    -
+jvm large construct new                448.8 (427..506)     150.8 (146..164)        28.3 (26..28)
+jvm large render new                   644.3 (588..724)       60.1 (58..108)        46.9 (44..48)
+jvm small load base                    258.0 (254..265)                    -                    -
+jvm small construct base               152.5 (142..186)        84.4 (69..85)        32.3 (28..34)
+jvm small render base                  295.7 (284..301)     116.4 (116..121)        46.5 (41..50)
+jvm small load new                     266.9 (264..287)                    -                    -
+jvm small construct new                134.0 (132..141)        74.5 (74..82)        21.6 (19..23)
+jvm small render new                   232.7 (230..238)     131.4 (129..136)        43.3 (35..48)
+large elements 4220 bare 3957 outputs EQUAL
+small elements 365 bare 281 outputs EQUAL
