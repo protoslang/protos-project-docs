@@ -1,6 +1,6 @@
 # D325-C — Scalar values of a String as Integers in `std:text`
 
-Owner-selected and ratified design, 2026-12-28. Durable non-normative decision record. The normative text and the implementation are pending in [I239 #1912](https://github.com/protoslang/protos/issues/1912).
+Owner-selected and ratified design, 2026-12-28. Durable non-normative decision record. [I239 #1912](https://github.com/protoslang/protos/issues/1912) added the normative text and the implementation on the same day ([evidence](../../evidence/I239/I239_PUBLICATION_AND_VALIDATION_2026_12_28.md)).
 
 - Owning decision: [D325 #1858](https://github.com/protoslang/protos/issues/1858).
 - Comparison: [decision packet](../../work/D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md), candidate C.

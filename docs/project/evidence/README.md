@@ -1,5 +1,6 @@
 # Historical and immutable evidence
 
+- [I239 / D325-C — `Text.scalars`: publication and validation (2026-12-28)](I239/I239_PUBLICATION_AND_VALIDATION_2026_12_28.md) — [PR #1916](https://github.com/protoslang/protos/pull/1916), [main `ae316c47`](https://github.com/protoslang/protos/commit/ae316c477174529eb6d8afccf9e52ea49ac4e83e), 0.5.33-SNAPSHOT; [FULL CI 34/34](https://github.com/protoslang/protos/actions/runs/52303246716) and [acceptance](https://github.com/protoslang/protos/actions/runs/52305673902) success. Implements [D325-C](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md). Closes [I239 #1912](https://github.com/protoslang/protos/issues/1912).
 - [I239 — Cost of `Text.scalars` in graphemes and regular expressions (2026-12-28)](I239/I239_TEXT_SCALARS_MEASUREMENTS_2026_12_28.md) — [I239 #1912](https://github.com/protoslang/protos/issues/1912), before its Pull Request, against 0.5.32-SNAPSHOT. Eight rounds of the graphemes of a 265 KB document went from 1,010 to 703 ms on Native and from 1,968 to 1,905 ms on the JVM.
 
 - [D327 — Calling ORCv2 functions from Protos with LLVM 23.1.7 (2026-12-28)](D327/D327_ORCV2_CALL_FEASIBILITY_2026_12_28.md) — [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). JVM and Native 0.5.34.
