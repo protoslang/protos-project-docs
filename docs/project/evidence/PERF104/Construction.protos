@@ -1,0 +1,37 @@
+sub: Object {}
+Custom: { construct: () => null }
+WithInit: { init: (x) => { this.x: x } }
+OwnInit: { init: () => { null } }
+child: Object {}
+holder: { value: () => null }
+identity: () => null
+
+count: 5000
+
+measure: (label, action) => {
+    best: null
+    for(round, 0, 100) {
+        before: timing.monotonicNanoseconds()
+        for(i, 0, count) { action() }
+        elapsed: timing.monotonicNanoseconds() - before
+        if((best === null) || (elapsed < best)) { best = elapsed }
+    }
+    print(label)
+    print(best.div(count))
+}
+
+measure("empty", () => null)
+measure("method", () => holder.value())
+measure("literal-object", () => { {} })
+measure("literal-map", () => %{})
+measure("Array()", () => Array())
+measure("Map()", () => Map())
+measure("custom-construct", () => Custom())
+measure("sub.construct()", () => sub.construct())
+measure("child.init()", () => child.init())
+measure("sub()", () => sub())
+measure("Object()", () => Object())
+measure("OwnInit()", () => OwnInit())
+measure("WithInit(1)", () => WithInit(1))
+measure("Error()", () => Error())
+measure("identity.call()", () => identity.call())
