@@ -1,6 +1,6 @@
 # PERF102 — Execution time of programs in Protos in Protos
 
-Historical, non-normative evidence for [PERF102 #1895](https://github.com/protoslang/protos/issues/1895), which this record closes. Section 5 documents the remaining cost.
+Historical, non-normative evidence for [PERF102 #1895](https://github.com/protoslang/protos/issues/1895), which stays open. It covers the work up to 2026-12-28. The programs will be measured again when PERF103, PERF104 and PERF105 are all in `main`. Section 5 documents the remaining cost.
 
 `fib(18)` went from about 346 to 105 ms, 70 % less time. It is still about 1,300 times slower than directly in Protos.
 
