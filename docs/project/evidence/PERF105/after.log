@@ -1,0 +1,194 @@
+== native, 3 processes
+empty
+82
+String hash
+92
+String ==
+111
+Array read
+100
+Map size
+258
+IdentityMap containsKey
+302
+String read, 1 entry
+125
+String read, 10 entries
+127
+String read, 1000 entries
+128
+String containsKey, 1 entry
+150
+String containsKey, absent
+132
+String atIfAbsent, present
+131
+Integer read, 1 entry
+53
+Integer read, 10 entries
+54
+Integer read, 1000 entries
+54
+Integer containsKey, 1 entry
+68
+empty
+95
+String hash
+91
+String ==
+110
+Array read
+99
+Map size
+261
+IdentityMap containsKey
+304
+String read, 1 entry
+130
+String read, 10 entries
+140
+String read, 1000 entries
+139
+String containsKey, 1 entry
+149
+String containsKey, absent
+60
+String atIfAbsent, present
+86
+Integer read, 1 entry
+54
+Integer read, 10 entries
+54
+Integer read, 1000 entries
+54
+Integer containsKey, 1 entry
+66
+empty
+96
+String hash
+91
+String ==
+108
+Array read
+99
+Map size
+259
+IdentityMap containsKey
+304
+String read, 1 entry
+131
+String read, 10 entries
+128
+String read, 1000 entries
+129
+String containsKey, 1 entry
+150
+String containsKey, absent
+60
+String atIfAbsent, present
+84
+Integer read, 1 entry
+53
+Integer read, 10 entries
+53
+Integer read, 1000 entries
+54
+Integer containsKey, 1 entry
+68
+== jvm, 3 processes
+empty
+90
+String hash
+86
+String ==
+264
+Array read
+91
+Map size
+345
+IdentityMap containsKey
+202
+String read, 1 entry
+118
+String read, 10 entries
+126
+String read, 1000 entries
+119
+String containsKey, 1 entry
+120
+String containsKey, absent
+116
+String atIfAbsent, present
+125
+Integer read, 1 entry
+127
+Integer read, 10 entries
+106
+Integer read, 1000 entries
+111
+Integer containsKey, 1 entry
+120
+empty
+77
+String hash
+92
+String ==
+265
+Array read
+95
+Map size
+211
+IdentityMap containsKey
+184
+String read, 1 entry
+107
+String read, 10 entries
+127
+String read, 1000 entries
+111
+String containsKey, 1 entry
+149
+String containsKey, absent
+108
+String atIfAbsent, present
+122
+Integer read, 1 entry
+128
+Integer read, 10 entries
+98
+Integer read, 1000 entries
+100
+Integer containsKey, 1 entry
+126
+empty
+81
+String hash
+97
+String ==
+267
+Array read
+86
+Map size
+223
+IdentityMap containsKey
+193
+String read, 1 entry
+122
+String read, 10 entries
+126
+String read, 1000 entries
+107
+String containsKey, 1 entry
+115
+String containsKey, absent
+118
+String atIfAbsent, present
+140
+Integer read, 1 entry
+44
+Integer read, 10 entries
+793
+Integer read, 1000 entries
+46
+Integer containsKey, 1 entry
+67

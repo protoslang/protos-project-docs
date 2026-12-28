@@ -1,0 +1,60 @@
+// Best time per call, in nanoseconds, of Map reads and of their parts.
+count: 5000
+
+measure: (label, action) => {
+    best: null
+    for(round, 0, 100) {
+        before: timing.monotonicNanoseconds()
+        for(i, 0, count) { action() }
+        elapsed: timing.monotonicNanoseconds() - before
+        if((best === null) || (elapsed < best)) { best = elapsed }
+    }
+    print(label)
+    print(best.div(count))
+}
+
+digits: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+keyOf: (i) => "k" + digits[i.div(100)] + digits[i.div(10).mod(10)] + digits[i.mod(10)]
+
+fill: (size) => {
+    strings: Map()
+    integers: Map()
+    for(i, 0, size) {
+        strings[keyOf(i)] = i
+        integers[i] = i
+    }
+    [strings, integers]
+}
+
+one: fill(1)
+ten: fill(10)
+thousand: fill(1000)
+s1: one[0]
+s10: ten[0]
+s1000: thousand[0]
+i1: one[1]
+i10: ten[1]
+i1000: thousand[1]
+
+key: "k000"
+same: keyOf(0)
+identity: IdentityMap()
+identity[key] = 0
+array: [0]
+
+measure("empty", () => null)
+measure("String hash", () => key.hash())
+measure("String ==", () => key == same)
+measure("Array read", () => array[0])
+measure("Map size", () => s1.size())
+measure("IdentityMap containsKey", () => identity.containsKey(key))
+measure("String read, 1 entry", () => s1["k000"])
+measure("String read, 10 entries", () => s10["k000"])
+measure("String read, 1000 entries", () => s1000["k000"])
+measure("String containsKey, 1 entry", () => s1.containsKey("k000"))
+measure("String containsKey, absent", () => s1.containsKey("absent"))
+measure("String atIfAbsent, present", () => s1.atIfAbsent("k000", () => null))
+measure("Integer read, 1 entry", () => i1[0])
+measure("Integer read, 10 entries", () => i10[0])
+measure("Integer read, 1000 entries", () => i1000[0])
+measure("Integer containsKey, 1 entry", () => i1.containsKey(0))
