@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D328 — ratified `FFI.bindPointer`, a call to a C function through a pointer (2026-12-28)](D328_CALL_C_FUNCTION_THROUGH_POINTER_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D328/D328_CONTRACT_REVIEW_2026_12_28.md); decision packet in [D328 #1924](https://github.com/protoslang/protos/issues/1924); implementation in [I241 #1927](https://github.com/protoslang/protos/issues/1927)
+
 - [D326-A — ratified `std:llvm` API for IR and object files (2026-12-28)](D326_A_STD_LLVM_IR_AND_OBJECT_FILES_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D326/D326_STD_LLVM_FEASIBILITY_2026_12_28.md); decision packet in [D326 #1914](https://github.com/protoslang/protos/issues/1914); [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). Ratified; implementation pending.
 
 - [D325-C — ratified scalar values of a String as Integers (2026-12-28)](D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md) — [decision packet](../../work/D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md); [D325 #1858](https://github.com/protoslang/protos/issues/1858), [I239 #1912](https://github.com/protoslang/protos/issues/1912). Ratified and [implemented](../../evidence/I239/I239_PUBLICATION_AND_VALIDATION_2026_12_28.md).
