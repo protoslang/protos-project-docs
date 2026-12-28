@@ -443,3 +443,7 @@ The owner explicitly approved all six decisions in the integral I190-B proposal 
 ## PLAT091 — Protos in Protos: closures and own object model (2026-12-28)
 
 **RATIFIED — T1 and O3; not implemented.** [Decision](../decisions/platform/PLAT091_CLOSURES_AND_OWN_OBJECT_MODEL_RATIFIED_2026_12_28.md); [PLAT091 #1888](https://github.com/protoslang/protos/issues/1888); [owner approval](https://github.com/protoslang/protos/issues/1888#issuecomment-8135683797). The compiler of `protoslang/protos-in-protos` produces Protos closures, and the objects of the programs it runs use a model written in Protos. Numbers, Strings, Booleans and `null` are host values. The production implementation and `spec/` do not change.
+
+## PLAT092 — Protos in Protos: modules from source (2026-12-28)
+
+**RATIFIED — S1, R1 and C1; not implemented.** [Decision](../decisions/platform/PLAT092_MODULES_FROM_SOURCE_RATIFIED_2026_12_28.md); [PLAT092 #1902](https://github.com/protoslang/protos/issues/1902); [owner approval](https://github.com/protoslang/protos/issues/1902#issuecomment-8147033405). The compiler of `protoslang/protos-in-protos` compiles `std:` modules from their source, reads source through a function that it receives, and resolves `import` from the module where the call is written. The production implementation and `spec/` do not change.
