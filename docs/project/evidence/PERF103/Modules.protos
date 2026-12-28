@@ -1,0 +1,19 @@
+Numbers: import("std:math/integer")
+extracted: Numbers.slotValue("gcd")
+
+count: 5000
+
+measure: (label, action) => {
+    best: null
+    for(round, 0, 100) {
+        before: timing.monotonicNanoseconds()
+        for(i, 0, count) { action() }
+        elapsed: timing.monotonicNanoseconds() - before
+        if((best === null) || (elapsed < best)) { best = elapsed }
+    }
+    print(label)
+    print(best.div(count))
+}
+
+measure("std MODULE", () => Numbers.gcd(5, 0))
+measure("std MODULE extracted", () => extracted(5, 0))

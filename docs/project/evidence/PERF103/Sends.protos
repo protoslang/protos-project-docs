@@ -1,0 +1,21 @@
+Small: import("./Small.protos")
+holder: { constant: (value) => value }
+extracted: Small.slotValue("constant")
+
+count: 5000
+
+measure: (label, action) => {
+    best: null
+    for(round, 0, 100) {
+        before: timing.monotonicNanoseconds()
+        for(i, 0, count) { action() }
+        elapsed: timing.monotonicNanoseconds() - before
+        if((best === null) || (elapsed < best)) { best = elapsed }
+    }
+    print(label)
+    print(best.div(count))
+}
+
+measure("object", () => holder.constant(5))
+measure("source module", () => Small.constant(5))
+measure("extracted", () => extracted(5))

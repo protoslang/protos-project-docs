@@ -1,0 +1,5 @@
+micro/closure-call               min 52.0->54.8  median 57.9->57.6 (-0.5%) sd 2.5/2.2
+micro/delegation-shallow         min 49.5->48.0  median 53.7->53.7 (+0.0%) sd 2.2/2.2
+collections/array-reduce         min 102.3->106.8  median 108.4->110.2 (+1.6%) sd 3.6/3.2
+collections/array-map            min 51.7->50.9  median 53.6->53.4 (-0.4%) sd 1.8/2.3
+runtime/monomorphic-dispatch     min 51.8->51.7  median 56.4->57.1 (+1.2%) sd 1.8/2.7

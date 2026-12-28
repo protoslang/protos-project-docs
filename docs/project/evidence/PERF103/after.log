@@ -1,0 +1,72 @@
+== after native run 1 Sends
+object
+93
+source module
+92
+extracted
+103
+== after native run 1 Modules
+std MODULE
+672
+std MODULE extracted
+670
+== after native run 2 Sends
+object
+106
+source module
+92
+extracted
+93
+== after native run 2 Modules
+std MODULE
+701
+std MODULE extracted
+669
+== after native run 3 Sends
+object
+107
+source module
+92
+extracted
+91
+== after native run 3 Modules
+std MODULE
+672
+std MODULE extracted
+674
+== after jvm run 1 Sends
+object
+113
+source module
+100
+extracted
+96
+== after jvm run 1 Modules
+std MODULE
+409
+std MODULE extracted
+386
+== after jvm run 2 Sends
+object
+116
+source module
+97
+extracted
+97
+== after jvm run 2 Modules
+std MODULE
+420
+std MODULE extracted
+396
+== after jvm run 3 Sends
+object
+117
+source module
+104
+extracted
+96
+== after jvm run 3 Modules
+std MODULE
+406
+std MODULE extracted
+385
