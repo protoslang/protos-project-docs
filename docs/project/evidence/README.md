@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [I239 — Cost of `Text.scalars` in graphemes and regular expressions (2026-12-28)](I239/I239_TEXT_SCALARS_MEASUREMENTS_2026_12_28.md) — [I239 #1912](https://github.com/protoslang/protos/issues/1912), before its Pull Request, against 0.5.32-SNAPSHOT. Eight rounds of the graphemes of a 265 KB document went from 1,010 to 703 ms on Native and from 1,968 to 1,905 ms on the JVM.
+
 - [D326 — Feasibility of `std:llvm` with LLVM 23.1.7 (2026-12-28)](D326/D326_STD_LLVM_FEASIBILITY_2026_12_28.md) — [D326 #1914](https://github.com/protoslang/protos/issues/1914), [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). JVM 0.5.31 and Native 0.5.30. Used by the [ratification](../decisions/language/D326_A_STD_LLVM_IR_AND_OBJECT_FILES_RATIFIED_2026_12_28.md).
 
 - [D325 — Cost of decoding scalar values and of searching for a set (2026-12-28)](D325/D325_SCALAR_VALUES_MEASUREMENTS_2026_12_28.md) — [D325 #1858](https://github.com/protoslang/protos/issues/1858). Native 0.5.27 and 0.5.31, and JVM 0.5.31. Used by the [ratification](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md).

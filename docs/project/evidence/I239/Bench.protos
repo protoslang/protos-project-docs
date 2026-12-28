@@ -1,0 +1,78 @@
+Files: import("std:io/files")
+Text: import("std:text")
+
+prepare: (name, text) => {
+    work: null
+    mixed: () => Text.join(Text.split(text, "e"), "\u{E9}")
+    if((name == "graphemes") || (name == "graphemes-mixed")) {
+        Graphemes: import("std:text/graphemes")
+        subject: text
+        if(name == "graphemes-mixed") { subject = mixed() }
+        work = () => { Graphemes.boundaries(subject).size() }
+    }
+    if((name == "graphemes-short") || (name == "graphemes-tiny")) {
+        Graphemes: import("std:text/graphemes")
+        size: 20
+        if(name == "graphemes-tiny") { size = 1 }
+        parts: Array()
+        index: 0
+        while(index < 200) {
+            parts = Array(...parts, Text.slice(text, index * 40, index * 40 + size))
+            index = index + 1
+        }
+        work = () => {
+            total: 0
+            turn: 0
+            while(turn < 25) {
+                for(part in parts) { total = total + Graphemes.boundaries(part).size() }
+                turn = turn + 1
+            }
+            total
+        }
+    }
+    Regex: import("std:regex/regex")
+    none: Regex.compile("zqzq")
+    words: Regex.compile("[A-Z][a-z]+")
+    if(name == "regex-search") { work = () => { if(none.search(text) === null) { 0 } else { 1 } } }
+    if(name == "regex-search-mixed") {
+        subject: mixed()
+        work = () => { if(none.search(subject) === null) { 0 } else { 1 } }
+    }
+    if(name == "regex-find") { work = () => { words.findAll(text).size() } }
+    if(name == "regex-split") { work = () => { words.split(text).size() } }
+    if(name == "regex-replace") { work = () => { words.replaceAll(text, "<${0}>").size() } }
+    if(name == "regex-replace-mixed") {
+        subject: mixed()
+        work = () => { words.replaceAll(subject, "<${0}>").size() }
+    }
+    if(name == "regex-short") {
+        lines: Text.lines(Text.slice(text, 0, 20000))
+        work = () => {
+            total: 0
+            turn: 0
+            while(turn < 5) {
+                for(line in lines) { if(words.search(line) !== null) { total = total + 1 } }
+                turn = turn + 1
+            }
+            total
+        }
+    }
+    if(work === null) { Error().signal() }
+    work
+}
+
+run: () => {
+    located: hostPaths.locate(process.args()[0], followLink: true).value()
+    text: Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+    name: process.args()[1]
+    work: prepare(name, text)
+    round: 1
+    while(round <= 8) {
+        before: timing.monotonicNanoseconds()
+        total: work()
+        elapsed: timing.monotonicNanoseconds() - before
+        print(name + " " + Text.decimal(round) + " " + Text.decimal(elapsed.div(1000)) + " " + Text.decimal(total))
+        round = round + 1
+    }
+}
+run()
