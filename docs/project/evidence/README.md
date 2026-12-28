@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [D326 — Feasibility of `std:llvm` with LLVM 23.1.7 (2026-12-28)](D326/D326_STD_LLVM_FEASIBILITY_2026_12_28.md) — [D326 #1914](https://github.com/protoslang/protos/issues/1914), [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). JVM 0.5.31 and Native 0.5.30. Used by the [ratification](../decisions/language/D326_A_STD_LLVM_IR_AND_OBJECT_FILES_RATIFIED_2026_12_28.md).
+
 - [D325 — Cost of decoding scalar values and of searching for a set (2026-12-28)](D325/D325_SCALAR_VALUES_MEASUREMENTS_2026_12_28.md) — [D325 #1858](https://github.com/protoslang/protos/issues/1858). Native 0.5.27 and 0.5.31, and JVM 0.5.31. Used by the [ratification](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md).
 
 - [PERF101 — First SHA-256 digests of a process (2026-12-28)](PERF101/PERF101_FIRST_SHA256_DIGESTS_PUBLICATION_AND_MEASUREMENTS_2026_12_28.md) — [PR #1911](https://github.com/protoslang/protos/pull/1911), [main `41bd0451`](https://github.com/protoslang/protos/commit/41bd0451562f4dcc50e9384702dc10eda8c2118c), 0.5.32-SNAPSHOT; [FULL CI 34/34](https://github.com/protoslang/protos/actions/runs/52290790482) and [acceptance](https://github.com/protoslang/protos/actions/runs/52293275750) success. On Native, the first digest of 64 KB went from 92 to 74 ms and the first one of 424 KB from 180 to 129 ms. Closes [PERF101 #1860](https://github.com/protoslang/protos/issues/1860).
