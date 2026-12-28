@@ -1,0 +1,63 @@
+// Main.protos plain <octets> <rounds>
+// Main.protos page|settled <document> <rounds>
+// "settled" waits 20 s between building the page and the first digest.
+Digest: import("./Digest.protos")
+JSON: import("std:json/json")
+
+decimal: (value) => { JSON.encode(JSON.number(value, 0)) }
+number: (text) => {
+    value: 0
+    for(octet in Encoding.UTF8.encode(text)) { value = (value * 10) + (octet - 48) }
+    value
+}
+plain: (size) => {
+    text: "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/"
+    while(text.size() < size) { text = text + text }
+    bytes: Encoding.UTF8.encode(text)
+    Encoding.UTF8.encode("").addRange(bytes, 0, size)
+}
+page: (path) => {
+    Files: import("std:io/files")
+    Markdown: import("std:markdown")
+    Html: import("std:html")
+    Arrays: import("std:collections/array")
+    project: null
+    project = (node) => {
+        attributes: %{"class": node.kind}
+        if(node.hasSlot("children")) {
+            Html.span(attributes, ...Arrays.map(node.children, (child) => project(child)))
+        } else {
+            if(node.hasSlot("value")) { Html.span(attributes, node.value) } else { Html.span(attributes) }
+        }
+    }
+    located: hostPaths.locate(path, followLink: true).value()
+    source: Files.readAllText(located.filesystem, located.path, Encoding.UTF8).value()
+    tree: Markdown.parse(source, profile: "commonmark-0.31.2-gfm-extensions", positions: false)
+    Encoding.UTF8.encode(Html.render(project(tree)))
+}
+run: () => {
+    mode: process.args()[0]
+    bytes: null
+    if(mode == "plain") {
+        bytes = plain(number(process.args()[1]))
+    } else {
+        bytes = page(process.args()[1])
+    }
+    if(mode == "settled") {
+        limit: timing.monotonicNanoseconds() + 20000000000
+        while(timing.monotonicNanoseconds() < limit) { null }
+    }
+    print("size " + decimal(bytes.size()))
+    rounds: number(process.args()[2])
+    round: 1
+    while(round <= rounds) {
+        before: timing.monotonicNanoseconds()
+        result: Digest.digest(bytes)
+        elapsed: timing.monotonicNanoseconds() - before
+        value: 0
+        for(octet in result) { value = value * 256 + octet }
+        print("round " + decimal(round) + " " + decimal(elapsed) + " " + decimal(value))
+        round = round + 1
+    }
+}
+run()

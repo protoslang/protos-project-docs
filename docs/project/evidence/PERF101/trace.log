@@ -1,0 +1,80 @@
+== native
+1 KB: only interpreted 1.8 ms
+1 KB, base, traced: first 2.3 ms
+1 KB, expand, traced: first 2.4 ms
+64 KB: only interpreted 91.1 ms
+64 KB, base, traced: first 95.0 ms
+64 KB, expand, traced: first 81.7 ms
+424 KB: only interpreted 599.8 ms
+424 KB, base, traced: first 192.8 ms
+424 KB, expand, traced: first 135.9 ms
+page alone: only interpreted 825.6 ms
+page alone, base, traced: first 193.3 ms
+page alone, expand, traced: first 141.7 ms
+page: only interpreted 800.6 ms
+page, base, traced: first 277.2 ms
+page, expand, traced: first 317.2 ms
+== jvm
+1 KB: only interpreted 54.8 ms
+1 KB, base, traced: first 113.9 ms
+1 KB, expand, traced: first 122.1 ms
+64 KB: only interpreted 781.5 ms
+64 KB, base, traced: first 447.1 ms
+64 KB, expand, traced: first 387.9 ms
+424 KB: only interpreted 1475.0 ms
+424 KB, base, traced: first 516.2 ms
+424 KB, expand, traced: first 441.7 ms
+page alone: only interpreted 1686.7 ms
+page alone, base, traced: first 538.6 ms
+page alone, expand, traced: first 468.5 ms
+page: only interpreted 5085.5 ms
+page, base, traced: first 325.6 ms
+page, expand, traced: first 229.3 ms
+
+== native-trace-base-64KB
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@5265f8fc |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== native-trace-base-424KB
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@2bb8f104 |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=2  id=225   ProtosBytecodeRootNodeGen@2bb8f104 |Tier 1|Time   158(  97+61  )ms|AST    3|Inlined   0Y   0N|IR   3158/  6196|CodeSize   29445|Addr 0x1522dad41000|CompId 4877
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@2bb8f104 |Tier 2|Count/Thres     117261/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== native-trace-expand-64KB
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@7e7f2e33 |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt queued engine=2  id=226   ProtosBytecodeRootNodeGen@3540132a |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=2  id=225   ProtosBytecodeRootNodeGen@7e7f2e33 |Tier 1|Time    60(  40+20  )ms|AST    3|Inlined   0Y   0N|IR   1084/  2137|CodeSize   11819|Addr 0x656bd8b58000|CompId 4877
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@7e7f2e33 |Tier 2|Count/Thres      42511/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== native-trace-expand-424KB
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@449317cb |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt queued engine=2  id=226   ProtosBytecodeRootNodeGen@7b67fa7b |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=2  id=225   ProtosBytecodeRootNodeGen@449317cb |Tier 1|Time    62(  39+23  )ms|AST    3|Inlined   0Y   0N|IR   1084/  2137|CodeSize   11819|Addr 0x0db3f5323000|CompId 4877
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@449317cb |Tier 2|Count/Thres      43291/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=2  id=226   ProtosBytecodeRootNodeGen@7b67fa7b |Tier 1|Time   111(  78+33  )ms|AST    3|Inlined   0Y   0N|IR   2383/  4600|CodeSize   19219|Addr 0x55fc54dd1000|CompId 4878
+[engine] opt queued engine=2  id=226   ProtosBytecodeRootNodeGen@7b67fa7b |Tier 2|Count/Thres     102701/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== jvm-trace-base-424KB
+[engine] opt queued engine=1  id=228   ProtosBytecodeRootNodeGen@1e8701ba |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=1  id=228   ProtosBytecodeRootNodeGen@1e8701ba |Tier 1|Time   410( 326+84  )ms|AST    3|Inlined   0Y   0N|IR   3518/  5338|CodeSize   33622|Addr 0x7f144252b500|CompId 3511
+[engine] opt queued engine=1  id=228   ProtosBytecodeRootNodeGen@1e8701ba |Tier 2|Count/Thres      50506/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== jvm-trace-expand-424KB
+[engine] opt queued engine=1  id=228   ProtosBytecodeRootNodeGen@13b7462c |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt queued engine=1  id=229   ProtosBytecodeRootNodeGen@52b0a84e |Tier 1|Count/Thres        456/      400|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=1  id=228   ProtosBytecodeRootNodeGen@13b7462c |Tier 1|Time   270( 233+36  )ms|AST    3|Inlined   0Y   0N|IR   1184/  1932|CodeSize   11366|Addr 0x7f5e9e529f00|CompId 3538
+[engine] opt queued engine=1  id=228   ProtosBytecodeRootNodeGen@13b7462c |Tier 2|Count/Thres      10791/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+[engine] opt done   engine=1  id=229   ProtosBytecodeRootNodeGen@52b0a84e |Tier 1|Time   273( 225+49  )ms|AST    3|Inlined   0Y   0N|IR   2652/  3911|CodeSize   24771|Addr 0x7f5e9e52e700|CompId 3532
+[engine] opt queued engine=1  id=229   ProtosBytecodeRootNodeGen@52b0a84e |Tier 2|Count/Thres      19631/    10000|Queue: Size    0 Change +1  Load  1.00 Time     0us
+
+== native-trace-base-page
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@655bde45 |Tier 1|Count/Thres        456/      400|Queue: Size  125 Change +1  Load  1.00 Time     0us |UTC 2026-12-28T11:45:16.306
+[engine] opt start  engine=2  id=225   ProtosBytecodeRootNodeGen@655bde45 |Tier 1|Priority 4009302694|Rate 631.5941|Queue: Size  123 Change -2  Load  1.00 Time    55us |UTC 2026-12-28T11:45:16.328
+[engine] opt done   engine=2  id=225   ProtosBytecodeRootNodeGen@655bde45 |Tier 1|Time   227( 178+50  )ms|AST    3|Inlined   0Y   0N|IR   3158/  6196|CodeSize   29413|Addr 0x4dbd106ac000|CompId 4932 |UTC 2026-12-28T11:45:16.556
+
+== native-trace-expand-page
+[engine] opt queued engine=2  id=225   ProtosBytecodeRootNodeGen@3ac87f |Tier 1|Count/Thres        456/      400|Queue: Size  125 Change +1  Load  1.00 Time     0us |UTC 2026-12-28T11:45:18.644
+[engine] opt queued engine=2  id=226   ProtosBytecodeRootNodeGen@48ab97ed |Tier 1|Count/Thres        456/      400|Queue: Size  126 Change +1  Load  1.00 Time     0us |UTC 2026-12-28T11:45:18.644
+[engine] opt start  engine=2  id=225   ProtosBytecodeRootNodeGen@3ac87f |Tier 1|Priority 1615619864|Rate 624.3003|Queue: Size  125 Change -1  Load  1.00 Time    57us |UTC 2026-12-28T11:45:18.652
+[engine] opt done   engine=2  id=225   ProtosBytecodeRootNodeGen@3ac87f |Tier 1|Time    45(  29+15  )ms|AST    3|Inlined   0Y   0N|IR   1084/  2137|CodeSize   11897|Addr 0x244268e69000|CompId 4933 |UTC 2026-12-28T11:45:18.697
+[engine] opt start  engine=2  id=226   ProtosBytecodeRootNodeGen@48ab97ed |Tier 1|Priority 9405613589|Rate 621.3731|Queue: Size  125 Change -1  Load  1.00 Time    55us |UTC 2026-12-28T11:45:18.697
+[engine] opt done   engine=2  id=226   ProtosBytecodeRootNodeGen@48ab97ed |Tier 1|Time   250( 134+117 )ms|AST    3|Inlined   0Y   0N|IR   2383/  4600|CodeSize   19244|Addr 0x7166de9bc000|CompId 4934 |UTC 2026-12-28T11:45:18.948

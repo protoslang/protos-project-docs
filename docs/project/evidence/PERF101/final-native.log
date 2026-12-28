@@ -1,0 +1,28 @@
+
+== native: the page has 590453 octets
+1 KB, first
+  base          2.12 ms (2.09 to 2.19)
+  control       2.14 ms (2.10 to 2.26)   +0.9 %  faster in 3 of 7
+  final         2.14 ms (2.11 to 2.26)   +0.9 %  faster in 2 of 7
+64 KB, first
+  base         92.12 ms (90.79 to 93.69)
+  control      92.84 ms (90.52 to 97.73)   +1.9 %  faster in 2 of 7
+  final        73.85 ms (72.88 to 82.67)  -19.7 %  faster in 7 of 7
+424 KB, first
+  base        179.78 ms (176.64 to 194.38)
+  control     181.94 ms (179.74 to 186.37)   +1.8 %  faster in 2 of 7
+  final       128.80 ms (126.43 to 133.15)  -28.0 %  faster in 7 of 7
+424 KB, warm
+  base         12.52 ms (11.62 to 12.87)
+  control      12.61 ms (12.42 to 13.05)   +1.5 %  faster in 3 of 7
+  final        12.09 ms (11.89 to 12.24)   -3.4 %  faster in 6 of 7
+page alone, first
+  base        191.08 ms (185.13 to 201.83)
+  control     189.05 ms (187.83 to 200.11)   -0.6 %  faster in 5 of 7
+  final       141.69 ms (137.05 to 143.19)  -26.8 %  faster in 7 of 7
+page, first
+  base        334.86 ms (264.40 to 411.44)
+  control     341.99 ms (277.39 to 458.88)   +2.1 %  faster in 2 of 7
+  final       275.43 ms (228.56 to 367.30)  -22.0 %  faster in 5 of 7
+
+load at the end (8.3544921875, 8.478515625, 7.6337890625)

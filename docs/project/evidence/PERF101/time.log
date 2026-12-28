@@ -1,0 +1,106 @@
+
+== native: the page has 590453 octets
+1 KB, first
+  base          2.13 ms (2.10 to 2.21)
+  control       2.18 ms (2.09 to 2.43)   -0.2 %  faster in 3 of 5
+  rotate        1.96 ms (1.92 to 2.03)   -8.7 %  faster in 5 of 5
+  majority      2.14 ms (2.09 to 2.24)   +1.3 %  faster in 2 of 5
+  both          2.04 ms (1.93 to 2.39)   -5.1 %  faster in 3 of 5
+  expand        2.50 ms (2.34 to 3.15)  +19.2 %  faster in 0 of 5
+  all           2.16 ms (2.07 to 2.23)   -1.8 %  faster in 3 of 5
+64 KB, first
+  base         91.78 ms (91.47 to 94.80)
+  control      91.82 ms (91.36 to 93.55)   +0.4 %  faster in 2 of 5
+  rotate       83.72 ms (82.55 to 121.22)   -9.2 %  faster in 4 of 5
+  majority     93.42 ms (91.30 to 97.81)   -0.2 %  faster in 3 of 5
+  both         82.81 ms (81.38 to 85.52)  -10.0 %  faster in 5 of 5
+  expand       81.86 ms (80.99 to 82.48)  -10.7 %  faster in 5 of 5
+  all          74.27 ms (73.04 to 79.01)  -19.9 %  faster in 5 of 5
+424 KB, first
+  base        186.65 ms (181.57 to 196.58)
+  control     183.96 ms (180.86 to 190.92)   -0.4 %  faster in 4 of 5
+  rotate      179.98 ms (173.49 to 188.40)   -4.9 %  faster in 4 of 5
+  majority    186.34 ms (184.83 to 189.14)   +0.0 %  faster in 2 of 5
+  both        180.51 ms (172.29 to 185.82)   -2.8 %  faster in 5 of 5
+  expand      139.23 ms (133.81 to 155.97)  -23.3 %  faster in 5 of 5
+  all         133.34 ms (128.33 to 138.25)  -29.7 %  faster in 5 of 5
+424 KB, warm
+  base         12.60 ms (12.46 to 13.58)
+  control      12.46 ms (12.42 to 12.97)   -1.0 %  faster in 4 of 5
+  rotate       12.23 ms (12.01 to 13.45)   -3.6 %  faster in 4 of 5
+  majority     12.49 ms (10.76 to 17.88)   -0.9 %  faster in 3 of 5
+  both         12.33 ms (12.04 to 12.91)   -3.3 %  faster in 4 of 5
+  expand       12.75 ms (12.67 to 13.11)   +0.7 %  faster in 2 of 5
+  all          12.24 ms (11.88 to 12.56)   -4.6 %  faster in 5 of 5
+page alone, first
+  base        194.94 ms (186.86 to 205.17)
+  control     190.09 ms (187.94 to 194.58)   -1.6 %  faster in 3 of 5
+  rotate      183.14 ms (180.46 to 194.79)   -6.1 %  faster in 4 of 5
+  majority    196.88 ms (190.10 to 212.17)   -0.4 %  faster in 3 of 5
+  both        189.14 ms (185.31 to 192.72)   -3.9 %  faster in 4 of 5
+  expand      144.15 ms (139.24 to 155.08)  -27.0 %  faster in 5 of 5
+  all         140.13 ms (137.64 to 149.76)  -27.9 %  faster in 5 of 5
+page, first
+  base        385.60 ms (272.86 to 428.58)
+  control     337.15 ms (266.39 to 449.24)   -2.4 %  faster in 3 of 5
+  rotate      373.48 ms (258.20 to 457.84)   +0.9 %  faster in 2 of 5
+  majority    330.22 ms (240.15 to 356.58)  -14.4 %  faster in 3 of 5
+  both        334.05 ms (256.56 to 390.33)  -14.0 %  faster in 3 of 5
+  expand      230.54 ms (212.02 to 332.53)  -29.9 %  faster in 5 of 5
+  all         306.06 ms (300.83 to 369.16)  -20.6 %  faster in 4 of 5
+page after 20 s of waiting, first
+  base        193.10 ms (170.77 to 210.67)
+
+== jvm: the page has 590453 octets
+1 KB, first
+  base        102.71 ms (100.97 to 105.32)
+  control     101.71 ms (98.66 to 107.67)   -2.3 %  faster in 4 of 5
+  rotate      101.63 ms (98.63 to 116.34)   -3.2 %  faster in 3 of 5
+  majority    102.05 ms (100.58 to 105.40)   +0.1 %  faster in 2 of 5
+  both         98.90 ms (97.39 to 101.00)   -3.8 %  faster in 5 of 5
+  expand      106.57 ms (100.89 to 113.71)   +3.8 %  faster in 1 of 5
+  all         101.78 ms (99.78 to 105.50)   +0.4 %  faster in 1 of 5
+64 KB, first
+  base        435.51 ms (430.36 to 438.45)
+  control     434.35 ms (428.55 to 440.58)   -0.4 %  faster in 3 of 5
+  rotate      442.14 ms (423.35 to 449.57)   +1.3 %  faster in 2 of 5
+  majority    437.98 ms (433.08 to 452.58)   +1.6 %  faster in 0 of 5
+  both        437.42 ms (424.23 to 449.65)   +1.5 %  faster in 2 of 5
+  expand      362.36 ms (356.51 to 399.07)  -15.9 %  faster in 5 of 5
+  all         355.96 ms (353.53 to 359.69)  -18.0 %  faster in 5 of 5
+424 KB, first
+  base        478.35 ms (470.80 to 494.76)
+  control     473.14 ms (465.11 to 489.69)   -0.9 %  faster in 4 of 5
+  rotate      471.90 ms (470.08 to 484.37)   -1.0 %  faster in 3 of 5
+  majority    482.72 ms (474.98 to 486.03)   +0.7 %  faster in 2 of 5
+  both        479.80 ms (471.63 to 481.88)   -0.2 %  faster in 3 of 5
+  expand      420.81 ms (413.70 to 427.62)  -12.3 %  faster in 5 of 5
+  all         417.94 ms (410.27 to 425.63)  -12.9 %  faster in 5 of 5
+424 KB, warm
+  base         25.53 ms (25.18 to 27.23)
+  control      25.57 ms (25.49 to 30.46)   +0.5 %  faster in 1 of 5
+  rotate       25.23 ms (24.59 to 25.35)   -1.0 %  faster in 5 of 5
+  majority     25.50 ms (13.65 to 25.78)   -4.3 %  faster in 4 of 5
+  both         24.75 ms (22.69 to 26.31)   -3.0 %  faster in 4 of 5
+  expand       28.98 ms (23.62 to 29.82)   +9.5 %  faster in 2 of 5
+  all          28.70 ms (21.13 to 29.80)   +9.4 %  faster in 1 of 5
+page alone, first
+  base        501.37 ms (494.49 to 520.40)
+  control     500.75 ms (493.46 to 510.53)   -0.1 %  faster in 3 of 5
+  rotate      503.68 ms (488.26 to 513.65)   -1.6 %  faster in 3 of 5
+  majority    498.38 ms (495.44 to 527.60)   -0.6 %  faster in 3 of 5
+  both        499.70 ms (485.08 to 507.03)   -1.1 %  faster in 3 of 5
+  expand      441.96 ms (433.86 to 477.34)  -11.8 %  faster in 5 of 5
+  all         433.50 ms (429.46 to 444.36)  -13.8 %  faster in 5 of 5
+page, first
+  base        287.64 ms (262.84 to 362.72)
+  control     310.86 ms (263.68 to 326.46)   +0.0 %  faster in 2 of 5
+  rotate      273.40 ms (247.56 to 352.66)   +4.0 %  faster in 2 of 5
+  majority    291.26 ms (261.61 to 890.58)   -5.4 %  faster in 3 of 5
+  both        271.46 ms (264.03 to 332.57)   -5.6 %  faster in 3 of 5
+  expand      241.37 ms (224.39 to 318.25)   -8.7 %  faster in 3 of 5
+  all         237.30 ms (221.15 to 384.46)  -14.8 %  faster in 4 of 5
+page after 20 s of waiting, first
+  base        399.68 ms (398.90 to 401.53)
+
+load at the end (9.17138671875, 8.54150390625, 7.2880859375)

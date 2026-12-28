@@ -1,0 +1,28 @@
+
+== jvm: the page has 590453 octets
+1 KB, first
+  base        102.93 ms (101.48 to 110.31)
+  control     108.95 ms (104.14 to 116.06)   +4.8 %  faster in 0 of 5
+  final       104.43 ms (103.76 to 110.51)   +2.4 %  faster in 1 of 5
+64 KB, first
+  base        436.38 ms (425.97 to 441.33)
+  control     436.37 ms (435.43 to 453.06)   -0.2 %  faster in 3 of 5
+  final       367.40 ms (346.84 to 407.95)  -16.8 %  faster in 5 of 5
+424 KB, first
+  base        492.44 ms (469.20 to 499.48)
+  control     481.10 ms (463.72 to 499.01)   -1.4 %  faster in 3 of 5
+  final       406.99 ms (398.72 to 428.16)  -16.7 %  faster in 5 of 5
+424 KB, warm
+  base         11.02 ms (10.83 to 11.13)
+  control      11.02 ms (10.96 to 11.18)   +0.3 %  faster in 2 of 5
+  final         9.51 ms (9.45 to 9.55)  -14.0 %  faster in 5 of 5
+page alone, first
+  base        511.88 ms (498.56 to 531.25)
+  control     504.20 ms (485.77 to 521.55)   +0.1 %  faster in 2 of 5
+  final       433.66 ms (421.86 to 444.37)  -14.5 %  faster in 5 of 5
+page, first
+  base        322.54 ms (310.94 to 349.26)
+  control     312.54 ms (278.27 to 363.28)  -10.5 %  faster in 3 of 5
+  final       280.06 ms (207.04 to 1002.75)   -9.9 %  faster in 3 of 5
+
+load at the end (9.54052734375, 9.89404296875, 8.4697265625)
