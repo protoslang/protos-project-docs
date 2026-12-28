@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D326-A — ratified `std:llvm` API for IR and object files (2026-12-28)](D326_A_STD_LLVM_IR_AND_OBJECT_FILES_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D326/D326_STD_LLVM_FEASIBILITY_2026_12_28.md); decision packet in [D326 #1914](https://github.com/protoslang/protos/issues/1914); [LIB037 #1910](https://github.com/protoslang/protos/issues/1910). Ratified; implementation pending.
+
 - [D325-C — ratified scalar values of a String as Integers (2026-12-28)](D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md) — [decision packet](../../work/D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md); [D325 #1858](https://github.com/protoslang/protos/issues/1858), [I239 #1912](https://github.com/protoslang/protos/issues/1912). Ratified; implementation pending.
 
 - [D324-F — ratified ranges of Bytes and text (2026-12-27)](D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md) — [decision packet](../../work/D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md); [D324 #1852](https://github.com/protoslang/protos/issues/1852), [I235 #1857](https://github.com/protoslang/protos/issues/1857). Ratified and [implemented](../../evidence/I235/I235_D324_F_PUBLICATION_AND_MEASUREMENTS_2026_12_27.md).
