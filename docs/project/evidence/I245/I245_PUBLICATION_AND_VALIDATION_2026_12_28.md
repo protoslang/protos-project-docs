@@ -1,6 +1,6 @@
 # I245 / D329 — Slots of extracted Closures and receivers of factories: publication and validation
 
-Historical, non-normative evidence for [I245 #1938](https://github.com/protoslang/protos/issues/1938), which implements [D329](../../decisions/language/D329_EXTRACTED_CLOSURE_SLOTS_AND_FACTORY_RECEIVERS_RATIFIED_2026_12_28.md). It covers the part in `protoslang/protos`. The part in `protoslang/protos-in-protos` is not done, so I245 stays open.
+Historical, non-normative evidence for [I245 #1938](https://github.com/protoslang/protos/issues/1938), which implements [D329](../../decisions/language/D329_EXTRACTED_CLOSURE_SLOTS_AND_FACTORY_RECEIVERS_RATIFIED_2026_12_28.md). It covers the part in `protoslang/protos`. The part in `protoslang/protos-in-protos` is not done. On 2026-12-28 the owner decided to close I245 without it and to implement it in the next release of Protos in Protos.
 
 ## Publication
 
@@ -54,9 +54,9 @@ After `make check-all`, only the text of the rule above and its changelog entry 
 | The present tests pass without changes | FULL validation |
 | The lesson and the example run | By hand and in the FULL validation |
 | Focal tests under 10 seconds | Not measured one by one. The 1,667 Protos tests of `make check-all` took 20 seconds in total |
-| Protos in Protos | **Pending** |
+| Protos in Protos | **Not met.** Deferred by the owner to its next release |
 
-## Pending: Protos in Protos
+## Deferred: Protos in Protos
 
 With the compiler of [I244 #1937](https://github.com/protoslang/protos/issues/1937), 5 of the 18 new tests in the first two files pass and 13 do not, as [the Issue records](https://github.com/protoslang/protos/issues/1938#issuecomment-8159698977). `Vector` and `Matrix` are not implemented there.
 
