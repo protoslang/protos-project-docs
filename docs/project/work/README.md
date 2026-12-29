@@ -1,5 +1,7 @@
 # Work-item records
 
+- [DOC034 — Review of the Standard Library API documentation (2026-12-29)](DOC034/DOC034_API_DOCUMENTATION_REVIEW.md) — [PR #1949](https://github.com/protoslang/protos/pull/1949), [main `9355c790`](https://github.com/protoslang/protos/commit/9355c790ef1fb0733557125d89eba62c97dc7ac0), 0.5.42-SNAPSHOT. Result for each of the 89 public modules: 160 slots of 35 modules completed. The publication and the website update are pending in [DOC034 #1863](https://github.com/protoslang/protos/issues/1863) and [WEB028 #1954](https://github.com/protoslang/protos/issues/1954).
+
 - [D325 — Scalar values of a String and search for a set: decision packet](D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md) — [D325 #1858](https://github.com/protoslang/protos/issues/1858). Candidate C was [ratified](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md).
 
 - [D324 — Bulk operations on ranges of text and Bytes (2026-12-27)](D324/D324_TEXT_AND_BYTE_RANGES_PACKET.md) — decision packet for [D324 #1852](https://github.com/protoslang/protos/issues/1852); candidate F [ratified](../decisions/language/D324_F_BYTE_AND_TEXT_RANGES_RATIFIED_2026_12_27.md).
