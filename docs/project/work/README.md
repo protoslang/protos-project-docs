@@ -1,5 +1,6 @@
 # Work-item records
 
+- [D331 — A public collector to build Arrays of unknown size: decision packet (2026-12-29)](D331/D331_COLLECTOR_PACKET.md) — comparison for [D331 #2004](https://github.com/protoslang/protos/issues/2004), with the measurements of the state models. Candidate D was [ratified](../decisions/language/D331_D_STD_COLLECTIONS_COLLECTOR_RATIFIED_2026_12_29.md).
 - [DOC034 — Review of the Standard Library API documentation (2026-12-29)](DOC034/DOC034_API_DOCUMENTATION_REVIEW.md) — [PR #1949](https://github.com/protoslang/protos/pull/1949), [main `9355c790`](https://github.com/protoslang/protos/commit/9355c790ef1fb0733557125d89eba62c97dc7ac0), 0.5.42-SNAPSHOT. Result for each of the 89 public modules: 160 slots of 35 modules completed. The publication and the website update are pending in [DOC034 #1863](https://github.com/protoslang/protos/issues/1863) and [WEB028 #1954](https://github.com/protoslang/protos/issues/1954).
 
 - [D325 — Scalar values of a String and search for a set: decision packet](D325/D325_SCALAR_VALUES_AND_SET_SEARCH_PACKET.md) — [D325 #1858](https://github.com/protoslang/protos/issues/1858). Candidate C was [ratified](../decisions/language/D325_C_TEXT_SCALAR_VALUES_RATIFIED_2026_12_28.md).

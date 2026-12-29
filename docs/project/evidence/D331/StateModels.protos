@@ -1,0 +1,147 @@
+// THE LICENSED WORK IS PROVIDED UNDER THE TERMS OF THE ADAPTIVE PUBLIC LICENSE
+// ("LICENSE") AS FIRST COMPLETED BY: Guillermo Adrián Molina. ANY USE, PUBLIC
+// DISPLAY, PUBLIC PERFORMANCE, REPRODUCTION OR DISTRIBUTION OF, OR PREPARATION OF
+// DERIVATIVE WORKS BASED ON, THE LICENSED WORK CONSTITUTES RECIPIENT'S ACCEPTANCE
+// OF THIS LICENSE AND ITS TERMS, WHETHER OR NOT SUCH RECIPIENT READS THE TERMS OF
+// THE LICENSE. "LICENSED WORK" AND "RECIPIENT" ARE DEFINED IN THE LICENSE. A COPY
+// OF THE LICENSE IS LOCATED IN THE TEXT FILE ENTITLED "LICENSE.TXT" ACCOMPANYING
+// THE CONTENTS OF THIS FILE. IF A COPY OF THE LICENSE DOES NOT ACCOMPANY THIS
+// FILE, A COPY OF THE LICENSE MAY ALSO BE OBTAINED AT THE FOLLOWING WEB SITE:
+// https://github.com/protoslang/protos
+//
+// Software distributed under the License is distributed on an "AS IS" basis,
+// WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for
+// the specific language governing rights and limitations under the License.
+
+//! D331 investigation only: cost of three state models for a collector.
+//! Run: protos --allow-timing StateModels.protos
+Arrays: import("std:collections/array")
+Text: import("std:text")
+
+// 1. Captured state, one Closure per operation and instance.
+facade: () => {
+    buffer: [null]
+    count: 0
+    {
+        add: (value) => {
+            if(count == buffer.size()) { buffer = Array(...buffer, ...buffer) }
+            buffer[count] = value
+            count = count + 1
+            value
+        }
+        size: () => count
+        toArray: () => Arrays.take(buffer, count)
+    }
+}
+
+// 2. State in slots of the receiver, operations shared by the prototype.
+Receiver: {
+    init: () => {
+        this.buffer: [null]
+        this.count: 0
+    }
+    add: (value) => {
+        position: this.count
+        if(position == this.buffer.size()) { this.buffer = Array(...this.buffer, ...this.buffer) }
+        // Before the write to the buffer, so that a frozen receiver does not change.
+        this.count = position + 1
+        this.buffer[position] = value
+        value
+    }
+    size: () => this.count
+    toArray: () => Arrays.take(this.buffer, this.count)
+}
+
+// 3. Chunks of 64, as in the private builders of CSV, Markdown, TOML and XML.
+blank: [null]
+while(blank.size() < 64) { blank = Array(...blank, ...blank) }
+
+Chunks: {
+    init: () => {
+        this.count: 0
+        this.first: null
+        this.later: null
+        this.active: null
+        this.position: 64
+    }
+    add: (value) => {
+        if(this.position == 64) {
+            fresh: Array(...blank)
+            if(this.count == 0) {
+                this.first = fresh
+            } else {
+                if(this.later === null) { this.later = Map() }
+                this.later[this.count.div(64)] = fresh
+            }
+            this.active = fresh
+            this.position = 0
+        }
+        this.active[this.position] = value
+        this.position = this.position + 1
+        this.count = this.count + 1
+        value
+    }
+    size: () => this.count
+    toArray: () => {
+        parts: [this.first]
+        if(this.count == 0) {
+            parts = [[]]
+        }
+        index: 1
+        total: (this.count + 63).div(64)
+        whole: Receiver()
+        for(part in parts) { whole.add(part) }
+        while(index < total) {
+            whole.add(this.later[index])
+            index = index + 1
+        }
+        Arrays.take(Arrays.flatMap(whole.toArray(), (part) => part), this.count)
+    }
+}
+
+check: (made, size) => {
+    ((made.size() == size) && (made[0] == 0) && (made[size - 1] == (size - 1))).ifFalse(() => { Error().signal() })
+}
+
+fill: (collector, size) => {
+    index: 0
+    while(index < size) {
+        collector.add(index)
+        index = index + 1
+    }
+    collector
+}
+
+makers: [["facade", () => facade()], ["receiver", () => Receiver()], ["chunks", () => Chunks()]]
+
+// A frozen receiver rejects the write and keeps its contents.
+rejects: (body) => {
+    rejected: false
+    Error.handle(body, (error) => { rejected = true })
+    rejected
+}
+frozen: fill(Receiver(), 3)
+frozen.freeze()
+print("receiver, frozen: add rejected " + (rejects(() => { frozen.add(9) })).ifTrueIfFalse(() => "yes", () => "no"))
+check(frozen.toArray(), 3)
+
+// Every row collects 131072 elements, in collectors of `size`.
+for(size in [1, 2, 8, 64, 1024, 65536]) {
+    repeats: 131072.div(size)
+    for(round, 0, 8) {
+        for(offset, 0, 3) {
+            maker: makers[(round + offset) % 3]
+            make: maker[1]
+            started: timing.monotonicNanoseconds()
+            index: 0
+            while(index < repeats) {
+                check(fill(make(), size).toArray(), size)
+                index = index + 1
+            }
+            elapsed: timing.monotonicNanoseconds() - started
+            if(round >= 3) {
+                print("size=" + Text.decimal(size) + " " + maker[0] + " us=" + Text.decimal(elapsed.div(1000)))
+            }
+        }
+    }
+}
