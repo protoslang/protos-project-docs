@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [I250 — Objects, sends and capturing Closures compiled to native code in Protos in Protos (2026-12-29)](I250/I250_PROTOS_IN_PROTOS_NATIVE_OBJECTS_2026_12_29.md) — [protos-in-protos `b668a90`](https://github.com/protoslang/protos-in-protos/commit/b668a90283ec52182bbd6c4a71cce5d3a12a6e20) on Protos 0.5.45-SNAPSHOT and LLVM 23.1.7. Executables with the same output as Protos, 20 million objects with a heap of 16 MB, and `fib(18)` in 17.6 µs. Evidence for [I250 #1970](https://github.com/protoslang/protos/issues/1970).
+
 - [I249 — A first program compiled to native code in Protos in Protos (2026-12-29)](I249/I249_PROTOS_IN_PROTOS_NATIVE_FIB_2026_12_29.md) — [protos-in-protos `058146d`](https://github.com/protoslang/protos-in-protos/commit/058146dbf50d6f63c228bb8fcc80bd77456c8a54) on Protos 0.5.45-SNAPSHOT and LLVM 23.1.7. An executable without GraalVM gives the same output as Protos, and runs `fib(18)` in 16.8 µs. Evidence for [I249 #1968](https://github.com/protoslang/protos/issues/1968).
 
 - [GITHUB040 — Pending coordinator jobs are no longer replaced (2026-12-29)](GITHUB040/GITHUB040_PUBLICATION_AND_FIRST_LIVE_VERIFICATION_2026_12_29.md) — [PR #1965](https://github.com/protoslang/protos/pull/1965), [main `42315274`](https://github.com/protoslang/protos/commit/423152745e89657557d7e6c64365636ddd4acae6), 0.5.45-SNAPSHOT; three overlapping coordinator runs of the first integration succeeded. Not a closure record. It also records that the periodic recovery has never run.
