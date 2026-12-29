@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D330-A — ratified structural close and freeze receiver domains (2026-12-29)](D330_A_STRUCTURAL_CLOSE_AND_FREEZE_RECEIVERS_RATIFIED_2026_12_29.md) — [comparison and source review](../../evidence/D330/D330_COMPARISON_AND_SOURCE_REVIEW_2026_12_29.md); [D330 #2003](https://github.com/protoslang/protos/issues/2003); normative reconciliation, conformance and public documentation in [I260 #2010](https://github.com/protoslang/protos/issues/2010).
+
 - [D329 — ratified slots of extracted Closures and receivers of collection factories (2026-12-28)](D329_EXTRACTED_CLOSURE_SLOTS_AND_FACTORY_RECEIVERS_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D329/D329_COMPARISON_AND_SOURCE_REVIEW_2026_12_28.md); [D329 #1935](https://github.com/protoslang/protos/issues/1935); specification, tests and learning materials in [I245 #1938](https://github.com/protoslang/protos/issues/1938), [published](../../evidence/I245/I245_PUBLICATION_AND_VALIDATION_2026_12_28.md)
 
 - [D327-B — ratified `LLVM.load`, which runs compiled code in the process (2026-12-28)](D327_B_RUN_COMPILED_CODE_WITH_LLVM_LOAD_RATIFIED_2026_12_28.md) — [evidence](../../evidence/D327/D327_FINAL_CONTRACT_REVIEW_2026_12_28.md); decision packet in [D327 #1922](https://github.com/protoslang/protos/issues/1922); implementation in [I243 #1932](https://github.com/protoslang/protos/issues/1932)
