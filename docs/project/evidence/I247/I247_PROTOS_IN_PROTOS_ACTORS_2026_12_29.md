@@ -41,7 +41,7 @@ The Issue proposed an auxiliary Actor that asked the program for files. The prot
 
 The 3 tests of `i18n` and `xml` that I246 listed under Actors pass now.
 
-A program with 41 cases of the behavior of Actors gave the same results as directly in Protos, with two differences. `print` shows an `ActorRef` as `<object>` instead of `<value>`. A request to an Actor whose binding does not exist failed with `RequestOutcomeUncertain` instead of an ordinary Error. Protos itself gave both answers in different runs.
+A program with 42 cases of the behavior of Actors gave the same results as directly in Protos, with two differences. `print` shows an `ActorRef` as `<object>` instead of `<value>`. A request to an Actor whose binding does not exist failed with `RequestOutcomeUncertain` instead of an ordinary Error. Protos itself gave both answers in different runs.
 
 ### What does not pass
 
