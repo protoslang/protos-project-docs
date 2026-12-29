@@ -88,7 +88,7 @@ The outputs are [final-native.log](final-native.log) and [final-jvm.log](final-j
 | `make test-protos-lib LIB=source` | 198 passed |
 | Library tests of `text` | 90 passed |
 | `make check-all` | 40 Java and 1,649 Protos tests passed, 0 failed |
-| `make test-parser` of `protos-in-protos` | no result recorded |
+| `make test-parser` of `protos-in-protos` | passed, reported by the project owner on 2026-12-29; the revisions used were not recorded |
 
 The white-box test `UnicodeContract.protos` was adapted to the slots of the cursor, and also covers the new table and the answer of `skipAscii`.
 
