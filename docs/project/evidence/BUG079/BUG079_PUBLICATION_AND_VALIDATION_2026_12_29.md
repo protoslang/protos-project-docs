@@ -18,7 +18,7 @@ Historical, non-normative implementation evidence for [BUG079 #1950](https://git
 
 Truffle precedent, read in source: TruffleRuby, `FiberManager` (`killOtherFibers`, `handleMessage`). It sends a shutdown message to each fiber and waits for it to end. A fiber whose first message is the shutdown does not run its body.
 
-**Precedent not established:** none was looked up for running only the submitted jobs while waiting. [BUG081 #1963](https://github.com/protoslang/protos/issues/1963) includes the review of that mechanism.
+**Precedent not established:** none was looked up for running only the submitted jobs while waiting. [BUG082 #1963](https://github.com/protoslang/protos/issues/1963) includes the review of that mechanism.
 
 ## Validation
 
@@ -43,6 +43,6 @@ The local checks ran over `14ec3995c4948cee253427d9a0234a13ae202d32`, and were n
 ## Limits and related surfaces
 
 - A computation that has started and never suspends is not stopped, as `spec/concurrency/PARALLEL_EXECUTION.md` §71.8 says. Observing its Future now waits for it.
-- [BUG081 #1963](https://github.com/protoslang/protos/issues/1963): endless computations that suspend can keep every thread, and other ones never run.
+- [BUG082 #1963](https://github.com/protoslang/protos/issues/1963): endless computations that suspend can keep every thread, and other ones never run.
 - Observed and not decided: cancelling a `future()` whose code has already returned, but that still waits for an endless child, does not end it. It does not involve `parallel`, and whether the specification requires another result was not settled.
 - No specification change. `docs/guide/09-isolated-parallel-execution.md` now says when a cancellation takes effect. No tutorial, example or API page changed.
