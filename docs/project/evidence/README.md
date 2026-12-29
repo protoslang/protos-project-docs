@@ -1,5 +1,7 @@
 # Historical and immutable evidence
 
+- [I249 — A first program compiled to native code in Protos in Protos (2026-12-29)](I249/I249_PROTOS_IN_PROTOS_NATIVE_FIB_2026_12_29.md) — [protos-in-protos `058146d`](https://github.com/protoslang/protos-in-protos/commit/058146dbf50d6f63c228bb8fcc80bd77456c8a54) on Protos 0.5.45-SNAPSHOT and LLVM 23.1.7. An executable without GraalVM gives the same output as Protos, and runs `fib(18)` in 16.8 µs. Evidence for [I249 #1968](https://github.com/protoslang/protos/issues/1968).
+
 - [GITHUB040 — Pending coordinator jobs are no longer replaced (2026-12-29)](GITHUB040/GITHUB040_PUBLICATION_AND_FIRST_LIVE_VERIFICATION_2026_12_29.md) — [PR #1965](https://github.com/protoslang/protos/pull/1965), [main `42315274`](https://github.com/protoslang/protos/commit/423152745e89657557d7e6c64365636ddd4acae6), 0.5.45-SNAPSHOT; three overlapping coordinator runs of the first integration succeeded. Not a closure record. It also records that the periodic recovery has never run.
 
 - [I248 — Files and standard streams in Protos in Protos (2026-12-29)](I248/I248_PROTOS_IN_PROTOS_FILES_2026_12_29.md) — [protos-in-protos `d59b25c`](https://github.com/protoslang/protos-in-protos/commit/d59b25c533c5e230050f45d2de76a38461327e34) on Protos 0.5.41-SNAPSHOT. The compiler runs its own `src/Main.protos`, and passes the 91 tests of files, `Path`, readers and writers, with the reason of every other one that fails. Evidence for [I248 #1958](https://github.com/protoslang/protos/issues/1958).
