@@ -49,6 +49,42 @@ Every production Java change still requires a verified equivalent method, annota
 - Accepted cost: each suspended execution retains one platform thread on the JVM as well as on Native Image. P still bounds the threads that execute guest code at the same time.
 - Re-evaluation trigger: when Truffle supports write/materialize frame access on virtual threads (and, for Native Image, continuations together with runtime compilation), switching back to `virtual(true)` is a one-line change, subject to the same gates.
 
+## Amendment A2 — completed P worker reuse (2026-12-29)
+
+The owner explicitly approved the exact A2 proposal and the bounded section 71.7
+normative reconciliation within [BUG083 #1975](https://github.com/protoslang/protos/issues/1975#issuecomment-8186203784),
+following [the comparative decision packet](https://github.com/protoslang/protos/issues/1975#issuecomment-8186148472).
+This amends A1's physical-thread lifetime policy only for isolated P executions.
+
+- Keep platform Truffle threads, stack-preserving suspension, the Bytecode DSL
+  backend and queue/Context handoff. A suspended execution keeps exclusive
+  custody of its worker and stack until final unwind and cleanup.
+- Reuse completed P workers only within their owning Truffle Context. Actor,
+  host and Task-free execution retain A1. No cross-Context, cross-Engine or
+  P-to-Actor reuse; no public scheduler or worker API.
+- Create workers lazily, reuse idle workers and impose no fixed worker cap that
+  can deadlock suspended parents and runnable children. CPU admission remains
+  bounded separately. Context shutdown ends and joins physical workers.
+- P's existing foreign-authority exclusion is required for reuse. The historical
+  stack-preserving pool precedent was disabled for cross-language thread-local
+  correctness; A2 does not authorize a general pool. Future foreign-authority
+  expansion requires re-auditing eligibility and thread state.
+- Preserve Future identity, exactly-once effects, handlers, return homes,
+  structured cleanup, cancellation, Actor isolation and all other P3/A1
+  invariants. Approval does not waive verified Truffle precedent requirements.
+
+The owner also approved reconciling `PARALLEL_EXECUTION.md` section 71.7:
+bounded CPU carriers are distinct from physical threads retaining suspended
+stacks. Bounded outstanding work must not require unbounded thread accumulation
+merely because earlier executions have completed. Unlike the original P3/A1
+publication, this amendment includes an explicitly approved normative edit,
+published in the product specification rather than defined by this record.
+
+Implemented by [PR #2006](https://github.com/protoslang/protos/pull/2006), integrated
+as [`35a74b936adc861a467d31031ddbd90a0f3a3d9b`](https://github.com/protoslang/protos/commit/35a74b936adc861a467d31031ddbd90a0f3a3d9b).
+[Publication, validation, documentation and limits](../../evidence/BUG083/BUG083_PUBLICATION_AND_VALIDATION_2026_12_29.md).
+No separate Issue was allocated for the amendment or normative reconciliation.
+
 ## Delta D306-A — suspension without guest threads (2026-12-20)
 
 - [D306-A](../language/D306_A_SUSPENSION_WITHOUT_GUEST_THREADS_RATIFIED_2026_12_20.md) narrows the binding "arbitrary-depth pending Future observation through ordinary calls" in one case. In a Process whose host does not permit guest thread creation, an actual suspension outside a host-initiated entry signals a fresh `Error` and does not wait. This is a normative change approved by the owner through D306, not a change to this platform architecture.
