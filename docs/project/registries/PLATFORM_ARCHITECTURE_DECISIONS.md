@@ -447,3 +447,7 @@ The owner explicitly approved all six decisions in the integral I190-B proposal 
 ## PLAT092 — Protos in Protos: modules from source (2026-12-28)
 
 **RATIFIED — S1, R1 and C1; not implemented.** [Decision](../decisions/platform/PLAT092_MODULES_FROM_SOURCE_RATIFIED_2026_12_28.md); [PLAT092 #1902](https://github.com/protoslang/protos/issues/1902); [owner approval](https://github.com/protoslang/protos/issues/1902#issuecomment-8147033405). The compiler of `protoslang/protos-in-protos` compiles `std:` modules from their source, reads source through a function that it receives, and resolves `import` from the module where the call is written. The production implementation and `spec/` do not change.
+
+## PLAT093 — Protos in Protos: native backend with LLVM (2026-12-29)
+
+**RATIFIED — N1; not implemented.** [Decision](../decisions/platform/PLAT093_NATIVE_BACKEND_AHEAD_OF_TIME_WITH_LLVM_RATIFIED_2026_12_29.md); [PLAT093 #1967](https://github.com/protoslang/protos/issues/1967); [owner approval](https://github.com/protoslang/protos/issues/1967#issuecomment-8177120302). The compiler of `protoslang/protos-in-protos` gains a second backend that writes LLVM IR ahead of time, with tagged Integers, objects with maps, results checked after each call and the Boehm collector at first. The closure backend, the production implementation and `spec/` do not change.
