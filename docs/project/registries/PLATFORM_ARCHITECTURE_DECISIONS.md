@@ -453,3 +453,7 @@ The owner explicitly approved all six decisions in the integral I190-B proposal 
 ## PLAT093 — Protos in Protos: native backend with LLVM (2026-12-29)
 
 **RATIFIED — N1; not implemented.** [Decision](../decisions/platform/PLAT093_NATIVE_BACKEND_AHEAD_OF_TIME_WITH_LLVM_RATIFIED_2026_12_29.md); [PLAT093 #1967](https://github.com/protoslang/protos/issues/1967); [owner approval](https://github.com/protoslang/protos/issues/1967#issuecomment-8177120302). The compiler of `protoslang/protos-in-protos` gains a second backend that writes LLVM IR ahead of time, with tagged Integers, objects with maps, results checked after each call and the Boehm collector at first. The closure backend, the production implementation and `spec/` do not change.
+
+## PLAT094 — Protos in Protos: numbers of the native backend (2026-12-30)
+
+**RATIFIED — M2; not implemented.** [Decision](../decisions/platform/PLAT094_NATIVE_BACKEND_NUMBERS_WITH_GMP_RATIFIED_2026_12_30.md); [PLAT094 #2013](https://github.com/protoslang/protos/issues/2013); [owner approval](https://github.com/protoslang/protos/issues/2013#issuecomment-8207750271); [prior art](../evidence/PLAT094/PLAT094_PRIOR_ART_AND_SOURCE_REVIEW_2026_12_30.md). An Integer of up to 63 bits stays in the word, and any other number is an object. Large Integers use GMP, with the memory of the Boehm collector. This extends the linked libraries of PLAT093 with `libgmp`. The closure backend, the production implementation and `spec/` do not change.
