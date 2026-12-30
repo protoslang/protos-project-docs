@@ -1,0 +1,9 @@
+publication_authorization_format=protos-dist005-publication-authorization-v1
+release_publication_authorized=true
+authorization_basis=explicit-user-decision
+candidate_source_revision=bca9991c1edc2ab82554efde7da8bd2d5b965ddf
+release_version=0.5.56
+release_tag=v0.5.56
+release_manifest_sha256=bd4ac8da024d57ed4897afd387df2ad81adc5836f6ee9dc1d588099b3b19fe74
+github_release_prerelease=true
+github_release_draft=false
