@@ -12,6 +12,7 @@ Historical, non-normative evidence for [I269 #2040](https://github.com/protoslan
 | Keys of a Map with their own `hash` or `==` | [`7e877928a57d5f314ec6ef657032f0f14a40b10f`](https://github.com/protoslang/protos-in-protos/commit/7e877928a57d5f314ec6ef657032f0f14a40b10f) |
 | Slots with the names of messages that run in place | [`a398877aae8b54f2f5d06bbb04a74d38f48aff05`](https://github.com/protoslang/protos-in-protos/commit/a398877aae8b54f2f5d06bbb04a74d38f48aff05) |
 | Calls, construction with names, derived collections, UTF-16, slots of standard objects, `removeAt`, `ifNull` | [`ae11550e0748c21934055a9d05d298448dce5e6c`](https://github.com/protoslang/protos-in-protos/commit/ae11550e0748c21934055a9d05d298448dce5e6c) |
+| Names that do not exist | [`74537c5a1bf06b5d0aa52e475ef89ae5682ee34a`](https://github.com/protoslang/protos-in-protos/commit/74537c5a1bf06b5d0aa52e475ef89ae5682ee34a) |
 
 ## 2. Design and precedents
 
@@ -29,6 +30,7 @@ Each choice in the generated code or in the runtime was checked in the source of
 | The standard `call` and `construct` pass the names of the arguments, and `init` gives them their places | Pyston 0.6.1, `src/runtime/types.cpp:719` and `:1205`, which passes `keyword_names` from the call of a type to `__init__` |
 | `removeAt` moves the octets after the removed one | Crystal 1.14.0, `Array#delete_at` |
 | UTF-16 with pairs of surrogates | Crystal 1.14.0, `src/string/utf16.cr` |
+| A name that does not exist compiles, and fails when it is read | Pyston 0.6.1, `src/codegen/irgen/irgenerator.cpp:1200` and `src/runtime/objmodel.cpp:7430` |
 
 Rust's counter is used here for a rule of Protos: none of the tables that were read forbids changes with it. Crystal replaces an invalid surrogate and Protos signals `EncodingError`, as `TEXT_IO.md` says.
 
@@ -38,9 +40,9 @@ The names of the arguments travel in a global that the called method takes befor
 
 | Check | Result |
 |---|---|
-| `make test` | 131 passed, 0 failed |
+| `make test` | 132 passed, 0 failed |
 | `make test-native`, `make test-native-library`, `make test-native-self` | Pass |
-| `make test-conformance-native` | 1263 pass, 200 without support, 2 with another result and 4 files that do not load |
+| `make test-conformance-native` | 1286 pass, 177 without support, 2 with another result and 4 files that do not load |
 
 | Conformance after | Pass | Without support |
 |---|---:|---:|
@@ -49,13 +51,14 @@ The names of the arguments travel in a global that the called method takes befor
 | Standard `hash` and own `==` | 1185 | 278 |
 | Own keys of a Map | 1200 | 263 |
 | Names of messages that run in place | 1208 | 255 |
-| The rest | 1263 | 200 |
+| Calls, construction, collections, UTF-16 and standard slots | 1263 | 200 |
+| Names that do not exist | 1286 | 177 |
 
 The two different results need `Vector` and `Matrix`, as before. The results of each part were compared by test with those of the previous one: no test that passed before fails.
 
-In the areas of the milestone, 128 tests stopped at something without support, and now one does: `string/aggregate-concat`, "aggregate concat strict domain". It calls `Bytes`, a name that Protos does not define, and expects the failure when the program runs. The native compiler rejects names that nothing defines before the program runs, which this work does not change.
+In the areas of the milestone, 128 tests stopped at something without support, and now none does.
 
-The conformance of the last part ran on the sources of its commit. After it, only the README and two lines of `tests/native/Errors.txt` changed, and `make test` and `make test-native` ran again.
+The conformance of the last part ran on the sources of its commit.
 
 ## 4. Benchmarks
 
@@ -63,14 +66,19 @@ Best time of five runs, on one machine. Each part was compared with the previous
 
 - Equality went from 0.438 s to 0.271 s with the second part, and to about 0.15 s with the third.
 - Names of messages that run in place: from -9.6 % to +9.6 %. The extreme is `Files`, with 0.2 % more instructions and 7 % more cycles; with its functions aligned to 64 octets the difference disappears, so it comes from where the code is.
-- The last part: from -5.0 % to +8.3 %. The extreme is `Objects`; measured again with counters, it takes less than 1.2 % more cycles. `Construction` takes 2.8 % more cycles, with 0.2 % more instructions.
-- The last part makes each executable 19 to 28 KB larger, because the prelude has more methods.
+- Calls, construction, collections and UTF-16: from -5.0 % to +8.3 %. The extreme is `Objects`; measured again with counters, it takes less than 1.2 % more cycles. `Construction` takes 2.8 % more cycles, with 0.2 % more instructions.
+- That part makes each executable 19 to 28 KB larger, because the prelude has more methods.
+- Names that do not exist: not measured, because the compiler writes the same LLVM IR for the 19 benchmarks.
 
 `Errors` was 8.6 % slower after the third part, with the same instructions; [the Issue](https://github.com/protoslang/protos/issues/2040) has the analysis.
 
-## 5. Related defect
+## 5. Related defects
 
 The work found that Protos accepted an answer of `==` that is not a Boolean. [BUG088 #2043](https://github.com/protoslang/protos/issues/2043) corrects it. Native code follows the specification.
+
+Two conformance tests of Bytes pass only because the name `Bytes` does not exist. [BUG089 #2050](https://github.com/protoslang/protos/issues/2050) tracks them.
+
+Still missing: in a program, `object.x` is rejected when nothing creates a slot `x`, instead of failing when it runs. The README says so.
 
 ## 6. Maintained documentation
 
