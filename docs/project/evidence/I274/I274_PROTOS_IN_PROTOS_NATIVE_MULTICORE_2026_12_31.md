@@ -120,7 +120,7 @@ User time in seconds, median of 11 runs for each version, alternating both on on
 - Tasks are cooperative: one that never waits keeps its carrier, and the other Tasks of its domain wait.
 - Carriers do not end before the process.
 - An operation of a file stops its whole carrier while it runs.
-- `print` of an Array is still without support, so the public example `concurrency/parallel-execution` does not finish as native code, as before.
+- `print` of an Array is still without support, so the public example `concurrency/parallel-execution` does not finish as native code, as before. Neither does the tutorial `09-futures/05-cooperative-parallel-work`.
 
 ## 8. Specification and maintained documentation
 
@@ -128,3 +128,4 @@ User time in seconds, median of 11 runs for each version, alternating both on on
 - Updated: the README of `protos-in-protos`.
 - Reviewed by searching for what they say of threads, carriers and speed, without changes: guides 08, 09 and 10. They promise no number of threads and no order.
 - Run as native code, 20 times each, with the same output as Protos 0.5.56: the examples `actor-group-request`, `actor-send-fifo`, `actor-current`, `actor-request-reply`, `future-chain`, `resolved-actor` and `root-message-service`.
+- Tutorials `09-futures`, `10-actors` and `11-actor-groups`: they say nothing of threads or speed, so they do not change. Run in the same way, 9 of their 11 programs give the same output. Of the other two, `05-cooperative-parallel-work` needs `print` of an Array, and `04-deadline-observation` does not compile as native code.
