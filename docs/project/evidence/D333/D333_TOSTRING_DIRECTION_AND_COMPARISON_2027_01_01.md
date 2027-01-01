@@ -2,6 +2,8 @@
 
 **Status: direction approved by the owner on 2027-01-01. D333 is not ratified.** The default texts in section 4 are still open, and there is no normative text or implementation.
 
+_Addendum 2027-01-01:_ the open texts were decided and D333 was [ratified](../../decisions/language/D333_B_TOSTRING_AND_PRINT_TEXT_RATIFIED_2027_01_01.md) later the same day. This document keeps the state before the ratification.
+
 - Issue: [D333 #2077](https://github.com/protoslang/protos/issues/2077).
 - Protos revision: [`6bde5865`](https://github.com/protoslang/protos/tree/6bde58650f83042752af7cef7f3894bf7e319b45).
 - Method: reading of the specification, the sources and the tests. No program, build or test was run.

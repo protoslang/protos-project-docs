@@ -1,5 +1,7 @@
 # Language decision records
 
+- [D333-B — ratified `toString()` and the text that `print` writes (2027-01-01)](D333_B_TOSTRING_AND_PRINT_TEXT_RATIFIED_2027_01_01.md) — [evidence](../../evidence/D333/D333_TOSTRING_DIRECTION_AND_COMPARISON_2027_01_01.md); [D333 #2077](https://github.com/protoslang/protos/issues/2077). Amends the text of Complex in D332-C. Ratified; implementation pending.
+
 - [D331-D — ratified public collector in `std:collections/collector` (2026-12-29)](D331_D_STD_COLLECTIONS_COLLECTOR_RATIFIED_2026_12_29.md) — [decision packet](../../work/D331/D331_COLLECTOR_PACKET.md) and [measurements](../../evidence/D331/D331_COLLECTOR_STATE_MEASUREMENTS_2026_12_29.md); [D331 #2004](https://github.com/protoslang/protos/issues/2004); normative text, module, conformance, documentation and migrations in [I263 #2016](https://github.com/protoslang/protos/issues/2016).
 
 - [D330-A — ratified structural close and freeze receiver domains (2026-12-29)](D330_A_STRUCTURAL_CLOSE_AND_FREEZE_RECEIVERS_RATIFIED_2026_12_29.md) — [comparison and source review](../../evidence/D330/D330_COMPARISON_AND_SOURCE_REVIEW_2026_12_29.md); [D330 #2003](https://github.com/protoslang/protos/issues/2003); normative reconciliation, conformance and public documentation in [I260 #2010](https://github.com/protoslang/protos/issues/2010).
