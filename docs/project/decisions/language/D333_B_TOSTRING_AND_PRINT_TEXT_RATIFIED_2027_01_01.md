@@ -1,6 +1,6 @@
 # D333-B — `toString()` and the text that `print` writes
 
-**Status: RATIFIED — 2027-01-01.** Decision selected by the owner. The normative text and the implementation are pending.
+**Status: RATIFIED — 2027-01-01.** Decision selected by the owner. The normative text and the implementation are pending in [I282 #2079](https://github.com/protoslang/protos/issues/2079).
 
 - Issue: [D333 #2077](https://github.com/protoslang/protos/issues/2077).
 - Comparison, candidates and scores: [evidence](../../evidence/D333/D333_TOSTRING_DIRECTION_AND_COMPARISON_2027_01_01.md).
@@ -142,6 +142,6 @@ The strongest argument against the decision is that `print` can now fail, wait o
 
 ## 6. Implementation
 
-One I-family Issue owns the normative text, the code, the tests, the public API documentation, the guide, the tutorials and the examples. There is no separate Issue for the specification.
+[I282 #2079](https://github.com/protoslang/protos/issues/2079) owns the normative text, the code, the tests, the public API documentation, the guide, the tutorials and the examples. There is no separate Issue for the specification.
 
 Deferred: format options, a second message for inspection, a version that writes to a TextWriter, and the use of `toString` by libraries.
