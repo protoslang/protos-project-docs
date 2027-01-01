@@ -457,3 +457,7 @@ The owner explicitly approved all six decisions in the integral I190-B proposal 
 ## PLAT094 — Protos in Protos: numbers of the native backend (2026-12-30)
 
 **RATIFIED — M2; not implemented.** [Decision](../decisions/platform/PLAT094_NATIVE_BACKEND_NUMBERS_WITH_GMP_RATIFIED_2026_12_30.md); [PLAT094 #2013](https://github.com/protoslang/protos/issues/2013); [owner approval](https://github.com/protoslang/protos/issues/2013#issuecomment-8207750271); [prior art](../evidence/PLAT094/PLAT094_PRIOR_ART_AND_SOURCE_REVIEW_2026_12_30.md). An Integer of up to 63 bits stays in the word, and any other number is an object. Large Integers use GMP, with the memory of the Boehm collector. This extends the linked libraries of PLAT093 with `libgmp`. The closure backend, the production implementation and `spec/` do not change.
+
+## PLAT096 — Protos in Protos: foreign libraries in the native backend (2027-01-01)
+
+**RATIFIED — A; not implemented.** [Decision](../decisions/platform/PLAT096_NATIVE_BACKEND_FOREIGN_LIBRARIES_WITH_LIBFFI_RATIFIED_2027_01_01.md); [PLAT096 #2076](https://github.com/protoslang/protos/issues/2076); [owner approval](https://github.com/protoslang/protos/issues/2076#issuecomment-8275074924); [research](../evidence/PLAT096/PLAT096_FOREIGN_LIBRARIES_RESEARCH_AND_DECISION_PACKET_2027_01_01.md). Native programs call C through `libffi`, load each authorized library when they run, and keep native memory outside the collector. This extends the linked libraries of PLAT093 with `libffi`. The language does not change.
