@@ -9,6 +9,12 @@
 - Owner approval provenance: active conversation 2026-11-07, immediately after the complete A/B/C/D decision packet, exact API, key/message limits, native/JCA boundary and explicit question. The owner replied: **“apruebo D244-C”** and authorized Issue/evidence coordination and repository-record publication. This is explicit approval of the presented C contract, not of any excluded D key-handle or future algorithm registry.
 - Separate decisions: [D243-C secure entropy #1069](https://github.com/protoslang/protos/issues/1069), [D245 password hashing #1071](https://github.com/protoslang/protos/issues/1071), [D246 JWT #1072](https://github.com/protoslang/protos/issues/1072).
 
+## Bounded backend-selection amendment — 2027-01-02
+
+[I286 #2087](https://github.com/protoslang/protos/issues/2087) explicitly reopened only the backend-selection aspect of this decision after the owner reviewed the earlier pure-Protos comparison and its timing/cost objections. The owner approved a conforming backend written entirely in Protos, including private SHA-256 composition, while preserving the entire existing public contract and forbidding automatic backend switching on failure. No universal constant-time or perfect-erasure guarantee was introduced.
+
+This amendment was published by [PR #2092](https://github.com/protoslang/protos/pull/2092) at product revision [`e4dcc3d05387a61df648c320b058cbfb474338bd`](https://github.com/protoslang/protos/commit/e4dcc3d05387a61df648c320b058cbfb474338bd), specification `0.1.568`. The current normative owner is [CRYPTO.md §5 at that revision](https://github.com/protoslang/protos/blob/e4dcc3d05387a61df648c320b058cbfb474338bd/spec/semantics/CRYPTO.md#5-private-replaceable-backend-and-failure-semantics). [I286 approval, invariant review and publication evidence](../../evidence/I286/I286_PUBLICATION_AND_VALIDATION_2027_01_02.md) records the bounded change. The original selection and research below are retained as historical evidence; their initial host-backend selection is not a permanent exclusion of conforming Protos implementations.
+
 ## 1. Selected public semantics
 
 Provide an ordinary Actor-local Standard Library MODULE at **`std:crypto/hmac_sha256`**, with exactly these two initial exported operations:

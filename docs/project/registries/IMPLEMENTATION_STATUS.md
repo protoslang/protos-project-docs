@@ -1590,6 +1590,10 @@ CLOSED publication evidence: [I211 #1493](https://github.com/protoslang/protos/i
 
 CLOSED publication evidence: [BUG057 #1496](https://github.com/protoslang/protos/issues/1496), [PR #1504](https://github.com/protoslang/protos/pull/1504), product revision [`a5e9e157f73d519949a0bbfe4d4f9139e90ce033`](https://github.com/protoslang/protos/commit/a5e9e157f73d519949a0bbfe4d4f9139e90ce033). Post-I211-rebase local JVM 393/393, BUG057 acceptance 22/22, I211 acceptance 32/32, Protos conformance 1617/1617 and make check-all exit 0. [PR CI](https://github.com/protoslang/protos/actions/runs/49096959324) successful, 30/30 returned jobs successful. [Durable evidence](../evidence/BUG057/BUG057_D298_C2_R1_PUBLICATION_AND_VALIDATION_2026_12_13.md). Persistent CLI REPL scope only; D299 standard embedding remains separate. No version bump or release.
 
+## I286 — Portable library contract reconciliation — 2027-01-02
+
+CLOSED publication evidence: [I286 #2087](https://github.com/protoslang/protos/issues/2087), [PR #2092](https://github.com/protoslang/protos/pull/2092), product revision [`e4dcc3d05387a61df648c320b058cbfb474338bd`](https://github.com/protoslang/protos/commit/e4dcc3d05387a61df648c320b058cbfb474338bd), `0.5.64-SNAPSHOT`, specification `0.1.568`. [Publication, owner approval and validation evidence](../evidence/I286/I286_PUBLICATION_AND_VALIDATION_2027_01_02.md) records the portable password preprocessing bound, conforming private Protos HMAC backend permission, normative logging/regex owners and public documentation reconciliation. Maintainer reports clean diff and make check-all PASS (1754 Protos tests); prospective FULL validation and finalized acceptance succeeded. No executable production logic changed; no new security certification is claimed.
+
 ## Update protocol
 
 When publishing an implementation item:
